@@ -192,7 +192,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <script>
 // Edit these lines for your page:
 const PHONE="639617232886";
-const WEB3KEY=""; // optional: Web3Forms key. If empty, FormSubmit (free) sends to mark.gemang@gmail.com
+const WEB3KEY="f93f5463-ecbd-447c-9cf1-f12d4aa09d43"; // Web3Forms key, sends requests to mark.gemang@gmail.com
 const f=document.getElementById("q"),note=document.getElementById("note"),$=id=>f.querySelector("#"+id);
 const ct=$("ct"),bm=$("bMail"),bv=$("bViber");
 const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,MOBILE=/^(\+?63|0)9\d{9}$/,clean=v=>v.replace(/[\s\-().]/g,"");
@@ -212,14 +212,14 @@ function viber(m){let opened=false;const mark=()=>{if(document.hidden)opened=tru
 document.addEventListener("visibilitychange",mark);addEventListener("blur",()=>opened=true,{once:true});
 if(navigator.clipboard)navigator.clipboard.writeText(m).catch(()=>{});
 location.href="viber://chat?number=%2B"+PHONE;say("Opening Viber. Paste the copied message and press send.");
-setTimeout(()=>{document.removeEventListener("visibilitychange",mark);if(opened)return;if(/Android|iPhone|iPad/i.test(navigator.userAgent)){say("Viber did not open, so a text message is opening instead.");location.href="sms:+"+PHONE+"?&body="+encodeURIComponent(m)}else say("If Viber did not open, your message is copied. Please text or call 0961-723-2886.")},2200)}
+setTimeout(()=>{document.removeEventListener("visibilitychange",mark);if(opened){setTimeout(()=>{f.reset();sync()},4000);return}if(/Android|iPhone|iPad/i.test(navigator.userAgent)){say("Viber did not open, so a text message is opening instead.");location.href="sms:+"+PHONE+"?&body="+encodeURIComponent(m)}else say("If Viber did not open, your message is copied. Please text or call 0961-723-2886.");setTimeout(()=>{f.reset();sync()},6000)},2200)}
 const post=m=>{const w=!!WEB3KEY,em=kind()==="mail"?{email:ct.value.trim()}:{},nm=$("nm").value||"Website visitor",sj="New repair request from your website";
-return fetch(w?"https://api.web3forms.com/submit":"https://formsubmit.co/ajax/mark.gemang@gmail.com",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(w?{access_key:WEB3KEY,subject:sj,name:nm,message:m,...em}:{_subject:sj,_captcha:"false",name:nm,message:m,...em})}).then(r=>r.json()).then(r=>{if(r.success!==true&&r.success!=="true")throw new Error(r.message||"The form service did not accept it")})};
+return fetch(w?"https://api.web3forms.com/submit":"https://formsubmit.co/ajax/mark.gemang@gmail.com",{method:"POST",keepalive:true,signal:AbortSignal.timeout(20000),headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(w?{access_key:WEB3KEY,subject:sj,name:nm,message:m,...em}:{_subject:sj,_captcha:"false",name:nm,message:m,...em})}).then(r=>r.json()).then(r=>{if(r.success!==true&&r.success!=="true")throw new Error(r.message||"The form service did not accept it")})};
 f.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const k=b.dataset.s;if(!check(k))return;const m=msg();
 if(k==="phone"){post(m).catch(()=>{});return viber(m)}
-b.disabled=true;say("Sending...");
-try{await post(m);f.reset();sync();say("Sent. We will reply to your email soon.")}
-catch(x){b.disabled=false;say("Could not send ("+(x&&x.message?x.message:"network problem")+"). Please try again or use Viber.",1)}});
+b.disabled=true;say("Sending... this can take up to 20 seconds. Please keep this page open.");
+try{await post(m);f.reset();sync();say("Sent. We will reply to your email soon.");setTimeout(sync,8000)}
+catch(x){b.disabled=false;sync();if(x&&x.name==="TimeoutError")say("Your request may have been sent, but the form service did not confirm. If you do not hear from us, please text or call 0961-723-2886.");else say("Could not send ("+(x&&x.message?x.message:"network problem")+"). Please try again or use Viber.",1)}});
 </script>
 </body>
 </html>
