@@ -204,6 +204,8 @@ f.addEventListener("input",e=>{e.target.removeAttribute("aria-invalid");if(e.tar
 if(/FBAN|FBAV|Instagram|Messenger/i.test(navigator.userAgent))f.insertAdjacentHTML("afterbegin","<p class=\"f\" style=\"color:#FFD27A\">You are in the Facebook app browser. If Viber does not open, tap the menu and choose Open in browser.</p>");
 let T="";
 const tk=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0"),r=Array.from(crypto.getRandomValues(new Uint8Array(4)),x=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x%32]).join("");return"SPC-"+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+"-"+r};
+const EJ={s:"service_fzwa5l7",t:"template_wgxs72r",k:"CEvWw2AkMM7K6YRFo"}; // EmailJS auto-reply
+const reply=i=>fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(20000),body:JSON.stringify({service_id:EJ.s,template_id:EJ.t,user_id:EJ.k,template_params:i})}).then(r=>{if(!r.ok)throw 0});
 const clr=()=>{f.reset();bm.disabled=bv.disabled=true};
 function msg(){const v=id=>$(id).value.trim()||"-";return["Hi Sentekton PC Care, I would like a quote.","Ticket: "+T,"Option: "+f.how.value,"Service: "+v("svc"),"Device: "+v("dev"),"Problem: "+v("pb"),"Name: "+v("nm"),"Area: "+v("ar"),"Contact: "+ct.value.trim()].join("\n")}
 function check(k){const v=ct.value.trim();
@@ -221,7 +223,7 @@ return fetch(w?"https://api.web3forms.com/submit":"https://formsubmit.co/ajax/ma
 f.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const k=b.dataset.s;if(!check(k))return;T=tk();const m=msg();
 if(k==="phone"){post(m).catch(()=>{});return viber(m)}
 b.disabled=true;say("Sending... this can take up to 20 seconds. Please keep this page open.");
-try{await post(m);clr();say("Sent. Your ticket number is "+T+". Please keep it for reference. We will reply to your email soon.")}
+const info={to_email:ct.value.trim(),name:$("nm").value.trim()||"there",ticket:T,service:$("svc").value,device:$("dev").value.trim()||"-"};try{await post(m);reply(info).catch(()=>{});clr();say("Sent. Your ticket number is "+T+". A confirmation email is on its way, so please check your inbox and spam folder. We will reply soon.")}
 catch(x){b.disabled=false;sync();if(x&&x.name==="TimeoutError")say("Your request may have been sent, but the form service did not confirm. If you do not hear from us, please text or call 0961-723-2886.");else say("Could not send ("+(x&&x.message?x.message:"network problem")+"). Please try again or use Viber.",1)}});
 </script>
 </body>
