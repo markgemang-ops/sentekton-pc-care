@@ -210,12 +210,55 @@ main .lead{border-radius:6px;transition:color .25s ease,transform .3s ease,text-
 @media(hover:hover){
 main section h2:hover,#services>.w>h3:hover{background-size:100% 3px;transform:translateX(8px);filter:drop-shadow(0 0 10px #00e5ffcc) drop-shadow(0 0 22px #b26bff66)}
 main .lead:hover{color:var(--tx);transform:translateX(8px);text-shadow:0 0 12px #00e5ffaa,0 0 26px #00e5ff55}
-main section:not(.dark) .lead:hover{color:#34445E;text-shadow:0 0 14px #00e5ffd9,0 0 30px #00e5ff80}
+main section:not(.dark) .lead:hover{color:#ffffff;text-shadow:0 1px 3px #070b14,0 0 7px #00e5ffcc,0 0 16px #00e5ff99,0 0 28px #00e5ff55}
 main section.dark .lead:hover{color:#fff;text-shadow:0 0 12px #00e5ffcc,0 0 28px #00e5ff77}
 }
 @keyframes glow{50%{box-shadow:0 0 0 6px #00e5ff26,0 0 56px #00e5ff55}}
 @media(max-width:860px){.og{grid-template-columns:1fr}.big{grid-row:auto;padding:28px}.perk.wide ul{columns:1}}
 @media(prefers-reduced-motion:reduce){.big{animation:none}.big,.perk,.perk h3,.perk p,.perk li,.big .tag{transition:none}.big:hover,.perk:hover,.perk li:hover,.perk p:hover,.big:hover .tag{transform:none}main section h2,#services>.w>h3,main .lead{transition:none}main section h2:hover,#services>.w>h3:hover,main .lead:hover{transform:none}main section h2,#services>.w>h3,main .lead{transition:none}}
+</style>
+<style>
+/* Independent banner letter effects; stable hit areas prevent hover flicker. */
+.mark > .mark-letter{display:inline-flex;align-items:center;justify-content:center;position:relative;flex:none;cursor:default;perspective:500px}
+.mark-letter > span,.mark-letter > svg{display:block;transform-origin:center;transition:transform .48s cubic-bezier(.2,.8,.25,1.35),color .3s ease,text-shadow .3s ease,filter .3s ease;pointer-events:none}
+@media (hover:hover) and (pointer:fine){
+.mark-letter:hover{z-index:2}
+.mark-letter:hover > span{transform:translateY(-.08em) rotate(-9deg) rotateY(22deg) scale(1.22);color:#e5fcff;text-shadow:0 0 .08em #00e5ff,0 0 .23em #00e5ff,0 0 .38em #b26bff88}
+.mark-letter:nth-child(even):hover > span{transform:translateY(-.08em) rotate(9deg) rotateY(-22deg) scale(1.22)}
+ .mark-symbol:hover > svg{filter:drop-shadow(0 0 .08em #00e5ff) drop-shadow(0 0 .18em #b26bff)}
+.mark-symbol:hover .gauge-needle{animation:sentekton-gauge-sweep 2.4s linear infinite}
+}
+.mark-symbol .gauge-needle{transform-box:view-box;transform-origin:120px 128px;transition:transform .4s ease-out}
+/* Motorcycle-style throttle: accelerate to the right-hand stop, flutter at the limiter, then release. */
+@keyframes sentekton-gauge-sweep{
+  0%,100%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.35,0,.18,1)}
+  24%{transform:rotate(46deg)}
+  29%{transform:rotate(38deg)}
+  34%{transform:rotate(46deg)}
+  39%{transform:rotate(41deg)}
+  44%{transform:rotate(46deg)}
+  49%{transform:rotate(37deg)}
+  54%{transform:rotate(46deg)}
+  59%{transform:rotate(42deg)}
+  64%{transform:rotate(46deg)}
+  69%{transform:rotate(39deg)}
+  74%{transform:rotate(46deg);animation-timing-function:cubic-bezier(.3,0,.25,1)}
+  94%{transform:rotate(0deg)}
+}
+@media(prefers-reduced-motion:reduce){.mark-symbol:hover .gauge-needle{animation:none}}
+@media(prefers-reduced-motion:reduce){.mark-letter > span,.mark-letter > svg{transition:none!important;transform:none!important}}
+</style>
+<style id="hero-word-hover">
+/* Stable hover targets; only the inner text moves. */
+.hero .hero-word{display:inline-block;position:relative;vertical-align:baseline}
+.hero .hero-word > span{display:inline-block;transition:transform .32s cubic-bezier(.2,.75,.3,1.35),color .25s ease,text-shadow .25s ease;transform-origin:center}
+@media (hover:hover) and (pointer:fine){
+.hero .hero-word:hover{z-index:3}
+.hero .sub .hero-word:hover > span{transform:translateY(-.1em) scale(1.16) rotate(-3deg);color:#fff;text-shadow:0 0 10px #00e5ff,0 0 24px #b26bff}
+.hero h1 .hero-word:hover > span{transform:translateY(-.09em) scale(1.12) rotate(-3deg);color:#e5fcff;text-shadow:0 0 12px #00e5ff,0 0 24px #b26bff88}
+.hero p .hero-word:hover > span{transform:translateY(-.12em) scale(1.12);color:#fff;text-shadow:0 0 8px #00e5ff,0 0 16px #00e5ff88}
+}
+@media(prefers-reduced-motion:reduce){.hero .hero-word > span{transition:none}.hero .hero-word:hover > span{transform:none!important}}
 </style>
 </head>
 <body>
@@ -234,10 +277,10 @@ main section.dark .lead:hover{color:#fff;text-shadow:0 0 12px #00e5ffcc,0 0 28px
 <div class="hero"><div class="ambient-spotlight" aria-hidden="true"></div><svg class="laptop" viewBox="0 0 520 360" aria-hidden="true"><rect x="110" y="40" width="300" height="190" rx="14" fill="#0B1426" stroke="#fff" stroke-width="8"/><path d="M60 250h400l24 34H36Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="150,190 200,140 240,170 300,100 370,100" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline class="data-flow" points="150,190 200,140 240,170 300,100 370,100" pathLength="304" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
 <path d="M60 300A230 230 0 1 1 460 300" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="880 1100" transform="translate(0 -10)"/></svg>
 <div class="w">
-<div class="mark" aria-label="Sentekton">SENT<svg viewBox="0 0 240 240" aria-hidden="true"><path d="M49 191A100 100 0 1 1 191 191" fill="none" stroke="url(#g)" stroke-width="30" stroke-linecap="round" stroke-dasharray="377 471"/><path d="M120 128 160 78" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="120" cy="128" r="14" fill="#fff"/></svg>KT<span style="margin-left:-.02em">ON</span></div>
-<div class="sub">PC CARE</div>
-<h1>Your PC, running right again.</h1>
-<p>Windows installs, virus removal, data backup and repairs for homes and small offices in Sara, Concepcion and San Dionisio, Iloilo.</p>
+<div class="mark" aria-label="Sentekton"><span class="mark-letter" aria-hidden="true"><span>S</span></span><span class="mark-letter" aria-hidden="true"><span>E</span></span><span class="mark-letter" aria-hidden="true"><span>N</span></span><span class="mark-letter" aria-hidden="true"><span>T</span></span><span class="mark-letter mark-symbol" aria-hidden="true"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M49 191A100 100 0 1 1 191 191" fill="none" stroke="url(#g)" stroke-width="30" stroke-linecap="round" stroke-dasharray="377 471"/><path class="gauge-needle" d="M120 128 160 78" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="120" cy="128" r="14" fill="#fff"/></svg></span><span class="mark-letter" aria-hidden="true"><span>K</span></span><span class="mark-letter" aria-hidden="true"><span>T</span></span><span class="mark-letter" style="margin-left:-.02em" aria-hidden="true"><span>O</span></span><span class="mark-letter" aria-hidden="true"><span>N</span></span></div>
+<div class="sub"><span class="hero-word"><span>PC</span></span> <span class="hero-word"><span>CARE</span></span></div>
+<h1><span class="hero-word"><span>Your</span></span> <span class="hero-word"><span>PC,</span></span> <span class="hero-word"><span>running</span></span> <span class="hero-word"><span>right</span></span> <span class="hero-word"><span>again.</span></span></h1>
+<p><span class="hero-word"><span>Windows</span></span> <span class="hero-word"><span>installs,</span></span> <span class="hero-word"><span>virus</span></span> <span class="hero-word"><span>removal,</span></span> <span class="hero-word"><span>data</span></span> <span class="hero-word"><span>backup</span></span> <span class="hero-word"><span>and</span></span> <span class="hero-word"><span>repairs</span></span> <span class="hero-word"><span>for</span></span> <span class="hero-word"><span>homes</span></span> <span class="hero-word"><span>and</span></span> <span class="hero-word"><span>small</span></span> <span class="hero-word"><span>offices</span></span> <span class="hero-word"><span>in</span></span> <span class="hero-word"><span>Sara,</span></span> <span class="hero-word"><span>Concepcion</span></span> <span class="hero-word"><span>and</span></span> <span class="hero-word"><span>San</span></span> <span class="hero-word"><span>Dionisio,</span></span> <span class="hero-word"><span>Iloilo.</span></span></p>
 <div class="row"><a class="btn" href="#services">See what we fix</a><a class="btn alt" href="#contact">Get a quote</a></div>
 <a class="promo" href="#offers">Free checkup and free software with every Windows reformat</a>
 </div></div>
