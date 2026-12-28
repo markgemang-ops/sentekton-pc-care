@@ -87,7 +87,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 /* Fixed live hero and scrolling glass layers */
 main{position:relative;z-index:0}
-.hero{position:fixed;inset:0;z-index:-1;min-height:0;height:100%;padding:100px 0 64px}
+.hero{position:fixed;top:0;left:0;right:0;bottom:auto;z-index:-1;min-height:0;height:100vh;padding:100px 0 64px}
 .hero-space{height:calc(100svh - 96px);min-height:440px;pointer-events:none;transition:height .65s ease,min-height .65s ease}
 .hero-control{position:relative;z-index:1;text-align:center;height:58px;padding:8px;background:#070B1433}
 .hero-toggle{color:#fff;background:#0F1B2De6;border:1px solid #00E5FF88;border-radius:999px;padding:8px 22px;font:600 15px 'Space Grotesk',sans-serif;cursor:pointer}
@@ -102,6 +102,8 @@ footer{position:relative;background:#04070df5}
 .data-flow{stroke-dasharray:24 280;animation:data-flow 2.8s linear infinite}
 @keyframes data-flow{to{stroke-dashoffset:-304}}
 @media(max-width:860px){.hero{padding:85px 0 45px}.hero-space{height:calc(100svh - 58px);min-height:480px}}
+/* Lock the banner to the stable (largest) mobile viewport so the address bar cannot resize it; keep its content centered in the always-visible (small) viewport */
+@supports (height:100lvh){.hero{height:100lvh;padding-bottom:calc(64px + 100lvh - 100svh)}@media(max-width:860px){.hero{padding-bottom:calc(45px + 100lvh - 100svh)}}.hero .ambient-spotlight{height:100lvh}}
 @media(prefers-reduced-motion:reduce){.data-flow{animation:none}.hero-space,.hero-toggle .arrow,.btn,.card,.svc article{transition:none}}
 
 /* Readable glass panels and restored interactive styling */
