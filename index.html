@@ -260,6 +260,23 @@ main section.dark .lead:hover{color:#fff;text-shadow:0 0 12px #00e5ffcc,0 0 28px
 }
 @media(prefers-reduced-motion:reduce){.hero .hero-word > span{transition:none}.hero .hero-word:hover > span{transform:none!important}}
 </style>
+<style>
+#options .opt .drop-location { margin: 14px 0; padding: 12px; border: 1px solid rgba(103,232,249,.3); border-radius: 10px; background: rgba(103,232,249,.05); transition: border-color .25s, box-shadow .25s; }
+#options .drop-location strong { color: #fff; }
+#options .drop-location address { font-style: normal; line-height: 1.55; color: #e2e8f0; margin-top: 5px; }
+#options .drop-location .drop-map { display: block; margin-top: 8px; color: #67e8f9; font-size: .88rem; transition: opacity .25s, transform .25s; }
+#options .drop-location:hover, #options .drop-location:focus-within { border-color: #67e8f9; box-shadow: 0 0 16px rgba(34,211,238,.35); }
+@media (hover:hover) and (pointer:fine) {
+#options .drop-location .drop-map { opacity: 0; transform: translateY(4px); }
+#options .drop-location:hover .drop-map, #options .drop-location:focus-within .drop-map { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion:reduce) { #options .drop-location, #options .drop-location .drop-map { transition: none; transform: none; } }
+</style>
+<style id="sentekton-virus-animation-style">
+.hero .virus-animation{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:block}
+.hero .w{z-index:2}
+@media(prefers-reduced-motion:reduce){.hero .virus-animation{display:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#B26BFF"/></linearGradient>
@@ -274,7 +291,7 @@ main section.dark .lead:hover{color:#fff;text-shadow:0 0 12px #00e5ffcc,0 0 28px
 <a class="btn" href="#contact">Book now</a></div></header>
 
 <main id="home">
-<div class="hero"><div class="ambient-spotlight" aria-hidden="true"></div><svg class="laptop" viewBox="0 0 520 360" aria-hidden="true"><rect x="110" y="40" width="300" height="190" rx="14" fill="#0B1426" stroke="#fff" stroke-width="8"/><path d="M60 250h400l24 34H36Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="150,190 200,140 240,170 300,100 370,100" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline class="data-flow" points="150,190 200,140 240,170 300,100 370,100" pathLength="304" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<div class="hero"><div class="ambient-spotlight" aria-hidden="true"></div><canvas class="virus-animation" aria-hidden="true"></canvas><svg class="laptop" viewBox="0 0 520 360" aria-hidden="true"><rect x="110" y="40" width="300" height="190" rx="14" fill="#0B1426" stroke="#fff" stroke-width="8"/><path d="M60 250h400l24 34H36Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="150,190 200,140 240,170 300,100 370,100" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline class="data-flow" points="150,190 200,140 240,170 300,100 370,100" pathLength="304" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
 <path d="M60 300A230 230 0 1 1 460 300" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="880 1100" transform="translate(0 -10)"/></svg>
 <div class="w">
 <div class="mark" aria-label="Sentekton"><span class="mark-letter" aria-hidden="true"><span>S</span></span><span class="mark-letter" aria-hidden="true"><span>E</span></span><span class="mark-letter" aria-hidden="true"><span>N</span></span><span class="mark-letter" aria-hidden="true"><span>T</span></span><span class="mark-letter mark-symbol" aria-hidden="true"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M49 191A100 100 0 1 1 191 191" fill="none" stroke="url(#g)" stroke-width="30" stroke-linecap="round" stroke-dasharray="377 471"/><path class="gauge-needle" d="M120 128 160 78" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="120" cy="128" r="14" fill="#fff"/></svg></span><span class="mark-letter" aria-hidden="true"><span>K</span></span><span class="mark-letter" aria-hidden="true"><span>T</span></span><span class="mark-letter" style="margin-left:-.02em" aria-hidden="true"><span>O</span></span><span class="mark-letter" aria-hidden="true"><span>N</span></span></div>
@@ -319,7 +336,7 @@ main section.dark .lead:hover{color:#fff;text-shadow:0 0 12px #00e5ffcc,0 0 28px
 <h2>Fixed your way.</h2>
 <p class="lead">We work from home, so there is no shop to line up at. Pick what suits you.</p>
 <div class="opt">
-<div><h3>Drop-off</h3><p>Bring or send your PC or laptop to us. We fix it and call you when it is ready.</p><a href="#contact">Arrange a drop-off</a></div>
+<div><h3>Drop-off</h3><p>Bring or send your PC or laptop to us. We fix it and call you when it is ready.</p><div class="drop-location"><strong>Our drop-off location:</strong><address>Block 13 Lot 9<br>NHA Village<br>Bacjawan Norte, Concepcion, Iloilo 5516</address><a class="drop-map" href="https://www.google.com/maps/search/?api=1&amp;query=Block%2013%20Lot%209%2C%20NHA%20Village%2C%20Bacjawan%20Norte%2C%20Concepcion%2C%20Iloilo%205516%2C%20Philippines" target="_blank" rel="noopener noreferrer">📍 View location on Google Maps ↗</a></div><a href="#contact">Arrange a drop-off</a></div>
 <div><h3>Home service</h3><p>We come to you for jobs that suit it. An extra charge applies for the visit.</p><a href="#contact">Ask for a home visit</a></div>
 <div><h3>Quote first</h3><p>Message us the problem and the model. We tell you what it needs before any work starts.</p><a href="#contact">Request a quote</a></div>
 </div></div></section>
@@ -463,6 +480,159 @@ catch(x){b.disabled=false;sync();if(x&&x.name==="TimeoutError")say("Your request
 
 <script id="ambient-spotlight-script">
 (()=>{const light=document.querySelector('.ambient-spotlight');const desktop=matchMedia('(hover:hover) and (pointer:fine)');const reduced=matchMedia('(prefers-reduced-motion:reduce)');window.addEventListener('pointermove',e=>{if(!desktop.matches||reduced.matches||e.pointerType==='touch')return;light.style.setProperty('--spot-x',e.clientX+'px');light.style.setProperty('--spot-y',e.clientY+'px');},{passive:true});})();
+</script>
+<script id="sentekton-virus-animation-script">
+(() => {
+  'use strict';
+  const hero=document.querySelector('.hero'), canvas=hero?.querySelector('.virus-animation');
+  const gauge=hero?.querySelector('.mark-symbol svg'), mark=hero?.querySelector('.mark');
+  const spacer=document.querySelector('.hero-space'), toggle=document.querySelector('.hero-toggle');
+  const header=document.querySelector('header'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  if(!canvas || !gauge || !mark || !spacer || !toggle) return;
+  const ctx=canvas.getContext('2d'); if(!ctx) return;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), mix=(a,b,t)=>a+(b-a)*t;
+  const smooth=t=>t*t*(3-2*t), tau=Math.PI*2;
+  let W=0,H=0,frame=0,elapsed=0,last=0,geo=null,active=false;
+  function measure(){
+    const r=hero.getBoundingClientRect(), m=mark.getBoundingClientRect(), g=gauge.getBoundingClientRect();
+    const h=hero.querySelector('h1').getBoundingClientRect(), p=hero.querySelector('p').getBoundingClientRect();
+    const sub=hero.querySelector('.sub').getBoundingClientRect();
+    const subEnd=(hero.querySelector('.sub .hero-word:last-child')||hero.querySelector('.sub')).getBoundingClientRect().right-r.left;
+    W=r.width; H=r.height;
+    const dpr=Math.min(devicePixelRatio||1,2);
+    canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const origin={x:g.left-r.left+g.width*.50,y:g.top-r.top+g.height*.533};
+    const size=clamp(W*.023,13,22);
+    const x0=Math.max(h.right,p.right)-r.left+size+35, x1=W-size-28;
+    const lo=m.bottom-r.top+size+40, hi=Math.min(H-size-80,lo+Math.min(210,H*.26));
+    // On narrow screens keep the virus in the open space beside PC CARE.
+    const wide=x1-x0>size*4 && hi-lo>size*2;
+    const a=wide?x0:Math.min(W-size-14,Math.max(size+10,subEnd+size+10));
+    const b=wide?x1:W-size-12;
+    const y0=wide?lo:clamp(sub.top-r.top-4,size+5,H-size-5);
+    const y1=wide?hi:clamp(sub.bottom-r.top+Math.min(10,size),y0,H-size-5);
+    const room=b-a;
+    // If the phone has very little spare space, use a short vertical crawl by the right edge.
+    const lane=room<size*1.4;
+    geo={origin,size:wide?size:Math.min(size,15),a:lane?W-size-6:a,b:Math.max(a,b),y0,y1,wide,lane};
+    geo.target={x:lane?W-size-6:mix(geo.a,geo.b,.60),y:mix(y0,y1,.55)};
+  }
+  function path(t){
+    const {a,b,y0,y1,target,lane}=geo;
+    const q=clamp(t/5,0,1);
+    const f=smooth(clamp((q-.82)/.18,0,1));
+    const x=lane?a:mix(a,b,.50+.43*Math.sin(q*tau*1.45-.8));
+    const y=mix(y0,y1,.50+.43*Math.sin(q*tau*2.1+.5));
+    return {x:mix(x,target.x,f),y:mix(y,target.y,f)};
+  }
+  function stroke(points,color,width,blur=0){
+    ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+    ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.shadowColor=color;ctx.shadowBlur=blur;ctx.stroke();ctx.shadowBlur=0;
+  }
+  function bug(x,y,angle,t,alpha,scale=1){
+    const s=geo.size;ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(s*scale,s*scale);ctx.globalAlpha=alpha;
+    ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#ff526d';ctx.lineWidth=.075;
+    ctx.shadowColor='#ff3958';ctx.shadowBlur=8;
+    for(let i=0;i<3;i++)for(const side of [-1,1]){
+      const y=-.30+i*.32, kick=Math.sin(t*16+i*2+side)*.18;
+      ctx.beginPath();ctx.moveTo(side*.34,y);ctx.lineTo(side*.65,y-.12+kick);ctx.lineTo(side*.83,y+.11+kick);ctx.stroke();
+    }
+    for(const side of [-1,1]){
+      ctx.beginPath();ctx.moveTo(side*.15,-.50);ctx.quadraticCurveTo(side*.42,-.85,side*.52,-.89);ctx.stroke();
+      ctx.fillStyle='#ff9ea9';ctx.beginPath();ctx.arc(side*.52,-.89,.055,0,tau);ctx.fill();
+    }
+    const fill=ctx.createLinearGradient(-.5,-.7,.5,.7);fill.addColorStop(0,'#ff6279');fill.addColorStop(.5,'#a81d45');fill.addColorStop(1,'#360e2b');
+    ctx.fillStyle=fill;ctx.strokeStyle='#ff899b';ctx.lineWidth=.055;
+    ctx.beginPath();ctx.ellipse(0,.10,.43,.61,0,0,tau);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#300c26';ctx.beginPath();ctx.ellipse(0,-.48,.31,.25,0,0,tau);ctx.fill();ctx.stroke();
+    ctx.shadowBlur=0;ctx.strokeStyle='#ff8094';ctx.lineWidth=.044;ctx.beginPath();ctx.moveTo(0,-.32);ctx.lineTo(0,.61);ctx.stroke();
+    for(const side of [-1,1]){ctx.fillStyle='#fff2f4';ctx.beginPath();ctx.arc(side*.115,-.52,.068,0,tau);ctx.fill();
+      for(const y of [-.15,.12,.38]){ctx.fillStyle='#ffb2bd';ctx.beginPath();ctx.arc(side*.23,y,.041,0,tau);ctx.fill();}}
+    ctx.restore();
+  }
+  function bolt(from,to,t,alpha){
+    ctx.save();ctx.globalAlpha=alpha;
+    const dx=to.x-from.x,dy=to.y-from.y,d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d;
+    const pts=[from];const segments=clamp(Math.ceil(d/30),5,15);
+    for(let i=1;i<segments;i++){
+      const q=i/segments,w=Math.sin(i*6.71+Math.floor(t*18)*1.3)*Math.min(17,d*.09)*Math.sin(q*Math.PI);
+      pts.push({x:mix(from.x,to.x,q)+nx*w,y:mix(from.y,to.y,q)+ny*w});
+    }pts.push(to);
+    stroke(pts,'#00d9ff',8,19);stroke(pts,'#807bff',4,10);stroke(pts,'#eaffff',1.8,4);
+    for(let i=2;i<segments-1;i+=3){
+      const v=pts[i],z=pts[i+1],side=i%2?1:-1;
+      stroke([v,{x:v.x+dx*.047+nx*side*13,y:v.y+dy*.047+ny*side*13},{x:z.x+nx*side*24,y:z.y+ny*side*24}],'#79ecff',1.15,7);
+    }
+    ctx.restore();
+  }
+  function charge(t){
+    const {origin:o}=geo, a=clamp(t,0,1);
+    ctx.save();ctx.globalAlpha=a*.75;
+    const halo=ctx.createRadialGradient(o.x,o.y,1,o.x,o.y,22);
+    halo.addColorStop(0,'#d9ffff');halo.addColorStop(.25,'#00e5ff88');halo.addColorStop(1,'#00e5ff00');
+    ctx.fillStyle=halo;ctx.beginPath();ctx.arc(o.x,o.y,22,0,tau);ctx.fill();ctx.restore();
+  }
+  function sparks(x,y,t){
+    const u=clamp(t,0,1), life=1-u;
+    ctx.save();ctx.globalAlpha=life;
+    ctx.strokeStyle='#62edff';ctx.lineWidth=1.5;ctx.shadowColor='#00e5ff';ctx.shadowBlur=10;
+    ctx.beginPath();ctx.arc(x,y,geo.size*(.55+u*2.6),0,tau);ctx.stroke();
+    for(let i=0;i<18;i++){
+      const a=i*2.399, r=(12+(i%5)*7)*u+5;
+      const px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;
+      ctx.fillStyle=i%3===0?'#ff8296':i%3===1?'#c2fdff':'#7c9bff';
+      ctx.beginPath();ctx.arc(px,py,(1.5+(i%3)*.55)*life,0,tau);ctx.fill();
+    }ctx.restore();
+  }
+  function render(t){
+    ctx.clearRect(0,0,W,H);
+    const hr=hero.getBoundingClientRect();
+    const top=Math.max(0,(header?.getBoundingClientRect().bottom||0)-hr.top);
+    const bottom=Math.min(H,spacer.getBoundingClientRect().bottom-hr.top);
+    if(bottom<=top) return;
+    ctx.save();ctx.beginPath();ctx.rect(0,top,W,bottom-top);ctx.clip();
+    const chargeStart=4.3,strike=5.45,hit=5.75,end=6.7;
+    if(t<hit){
+      const pos=path(Math.min(t,5)),next=path(Math.min(t+.04,5));
+      const angle=t>=4.98?Math.PI*.25:Math.atan2(next.y-pos.y,next.x-pos.x)+Math.PI/2;
+      bug(pos.x,pos.y,angle,t,Math.min(1,t/.55),t>=strike?1+.08*Math.sin(t*24):1);
+    }
+    if(t>=chargeStart&&t<hit) charge(Math.min(1,(t-chargeStart)/.6));
+    if(t>=strike&&t<hit) bolt(geo.origin,geo.target,t,Math.sin((t-strike)/(hit-strike)*Math.PI)*.9+.1);
+    if(t>=hit&&t<end){
+      const f=(t-hit)/(end-hit);
+      if(f<.3) bug(geo.target.x,geo.target.y,Math.PI*.25,t,1-f/.3,1-f*1.8);
+      sparks(geo.target.x,geo.target.y,f);
+    }
+    ctx.restore();
+  }
+  function shouldRun(){
+    const h=header?.getBoundingClientRect().bottom||0;
+    return !document.hidden&&!reduced.matches&&toggle.getAttribute('aria-expanded')!=='false'&&spacer.getBoundingClientRect().bottom>Math.max(h+48,gauge.getBoundingClientRect().bottom);
+  }
+  function tick(now){
+    if(!active)return;
+    if(!last)last=now;
+    const dt=now-last;
+    if(dt>=30){elapsed=(elapsed+Math.min(dt,100)/1000)%8.4;last=now;render(elapsed);}
+    frame=requestAnimationFrame(tick);
+  }
+  function check(){
+    const run=shouldRun();
+    if(run&&!active){active=true;elapsed=0;last=0;measure();frame=requestAnimationFrame(tick);}
+    else if(!run&&active){active=false;cancelAnimationFrame(frame);ctx.clearRect(0,0,W,H);}
+  }
+  const resize=()=>{if(active)measure();check();};
+  window.addEventListener('resize',resize,{passive:true});
+  window.addEventListener('scroll',check,{passive:true});
+  document.addEventListener('visibilitychange',check);
+  reduced.addEventListener('change',check);
+  new MutationObserver(check).observe(toggle,{attributes:true,attributeFilter:['aria-expanded']});
+  if(document.fonts)document.fonts.ready.then(resize);
+  check();
+})();
 </script>
 </body>
 </html>
