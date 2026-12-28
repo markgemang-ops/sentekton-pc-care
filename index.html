@@ -320,6 +320,22 @@ main section.dark .lead:hover{color:#fff;text-shadow:0 0 12px #00e5ffcc,0 0 28px
 @media(max-width:800px){.spc-promos{grid-template-columns:1fr}.spc-promo-actions .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.spc-promo-card{transition:none!important;transform:none!important}}
 </style>
+<style id="spc-referral-booking-style">
+#q [hidden]{display:none!important}
+#q .spc-referral-fields,#q .spc-referral-receipt{background:linear-gradient(145deg,#1c213b,#0b1426);border:1px solid #b26bff80;border-radius:12px;padding:16px;min-width:0}
+#q .spc-referral-fields h3{font-size:19px;color:#dfc7ff;margin:0 0 5px}
+#q .spc-referral-fields p,#q .spc-referral-receipt p{font-size:14px;color:#d9e4f4;margin:0 0 12px}
+#q .spc-referral-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#q .spc-referral-grid input{min-width:0}
+#q .spc-consent{display:flex;align-items:flex-start;gap:9px;margin:15px 0 8px;font-size:14px}
+#q .spc-consent input{width:auto;flex:none;margin-top:5px;accent-color:#00e5ff}
+#q .spc-referral-fields small,#q .spc-referral-receipt small{display:block;color:#b9c9db;font-size:13px;line-height:1.5}
+#q .spc-receipt-label{display:block;color:#d3a6ff;font-weight:700;margin-bottom:7px}
+#q .spc-claim-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#q #spc-claim-code{font:700 17px 'Space Grotesk',sans-serif;letter-spacing:.045em;flex:1;min-width:170px;color:#00e5ff}
+#q #spc-copy-code{font-size:14px;padding:10px 14px}
+@media(max-width:600px){#q .spc-referral-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#B26BFF"/></linearGradient>
@@ -364,10 +380,10 @@ main section.dark .lead:hover{color:#fff;text-shadow:0 0 12px #00e5ffcc,0 0 28px
 <span class="spc-promo-tag">REFER &amp; EARN</span>
 <h3>Refer a Friend Promo</h3>
 <div class="spc-offer"><strong>₱150 reward</strong><span>for you +</span><strong>₱150 OFF</strong><span>for your friend</span></div>
-<p>Share your referral code with a new client. You earn ₱150 after their qualifying job is completed and fully paid.</p>
-<div class="spc-code"><span>Your code format</span><strong>REF-<span>YOUR TICKET NO.</span></strong></div>
-<ul><li>Ask Sentekton to confirm your referral code based on a completed, paid service ticket. Example: REF-SPC-261228-ABCD.</li><li>New clients enter the referral code when requesting a quote. The ₱150 service discount is subject to verification.</li><li>Minimum ₱800 quoted service charge before discounts. One referral discount per new client; no self-referrals or duplicate claims.</li><li>One ₱150 reward per eligible referred client, payable after the referred job is completed and fully paid. Multiple successful new-client referrals are welcome.</li><li>Cannot be combined with another promotional discount.</li></ul>
-<div class="spc-promo-actions"><a class="btn" href="#contact" data-promo-choice="referral">Use a referral code</a><a class="btn alt" href="tel:+639617232886">Ask for your referral code</a></div>
+<p>Book a qualifying repair on behalf of a new client. Their service gets ₱150 off, and you earn ₱150 after their job is completed and fully paid.</p>
+<div class="spc-code"><span>Automatically generated claim code</span><strong>SPC-<span>YYMMDD-XXXX</span></strong></div>
+<ul><li>Select “Book for a friend — Refer &amp; Earn ₱150,” then provide your details and your friend’s details with their permission. No previous Sentekton booking is required.</li><li>A new ticket number is generated when you submit the booking. That exact ticket is your reward claim code. Save it; the ₱150 service discount is subject to verification.</li><li>Minimum ₱800 quoted service charge before discounts. One referral discount per new client; no self-referrals or duplicate claims.</li><li>One ₱150 reward per eligible referred client, payable after the referred job is completed and fully paid. Multiple successful new-client referrals are welcome.</li><li>Cannot be combined with another promotional discount.</li></ul>
+<div class="spc-promo-actions"><a class="btn" href="#contact" data-promo-choice="referral">Book for a friend &amp; earn ₱150</a><a class="btn alt" href="tel:+639617232886">Ask about a reward</a></div>
 </article>
 </div>
 <p class="spc-promo-note">Regular free checkups and applicable after-service warranty remain available. Promotional discounts and rewards are confirmed manually; sending a request does not reserve a slot or guarantee a discount.</p>
@@ -464,21 +480,38 @@ Your browser does not support embedded video. <a href="sentekton-promo.mp4">Down
 <p>Call or text</p><a class="big" href="tel:+639617232886">0961-723-2886</a>
 <p>Serving Sara, Concepcion and San Dionisio, Iloilo.</p></div>
 <form id="q" autocomplete="off">
+<div class="f spc-promo-field">
+<label for="spc-promo-choice">Who are you booking for?</label>
+<select id="spc-promo-choice"><option value="">Book for myself — regular booking</option><option value="referral">Book for a friend — Refer &amp; Earn ₱150</option><option value="founding-discount">Book for myself — FIRST10 ₱300 off</option><option value="founding-home">Book for myself — FIRST10 free home service fee</option></select>
+<div id="spc-promo-code-wrap" hidden><label for="spc-promo-code">Founding client promo code</label><input id="spc-promo-code" maxlength="40" autocapitalize="characters" spellcheck="false" placeholder="FIRST10 or FIRST10-01"></div>
+<small id="spc-promo-help">Choose a regular booking or one promo. Approval and availability are confirmed by Sentekton.</small>
+</div>
+<div class="f spc-referral-fields" id="spc-referral-fields" hidden>
+<h3>Friend’s details</h3>
+<p>Tell us who needs the repair. The booking ticket will also be your referral reward claim code.</p>
+<div class="spc-referral-grid">
+<div><label for="spc-friend-name">Friend’s full name</label><input id="spc-friend-name" maxlength="120" autocomplete="off" placeholder="Full name"></div>
+<div><label for="spc-friend-contact">Friend’s email or mobile number</label><input id="spc-friend-contact" maxlength="160" autocomplete="off" placeholder="name@email.com or 09171234567"></div>
+</div>
+<label class="spc-consent"><input id="spc-friend-permission" type="checkbox"> I have my friend’s permission to share their details and request this booking.</label>
+<small>Enter your own name and contact information below, so we can send your ticket and verify the reward later. The reward is payable only after your friend’s qualifying job is completed and fully paid.</small>
+</div>
+
 <div class="f"><label>How would you like it fixed?</label><div class="pick"><label><input type="radio" name="how" value="Drop-off" checked>Drop-off</label><label><input type="radio" name="how" value="Home service">Home service</label></div></div>
 <div><label for="svc">Service needed</label><select id="svc"><option>Not sure yet</option><option>Windows install</option><option>Office installation</option><option>Virus removal</option><option>Data backup or recovery</option><option>Slow PC tune-up</option><option>Hardware check</option></select></div>
 <div><label for="dev">Device and model</label><input id="dev" placeholder="Laptop, Lenovo L340"></div>
 <div class="f"><label for="pb">What is happening?</label><textarea id="pb" placeholder="Describe the problem and any error messages"></textarea></div>
-<div><label for="nm">Your name</label><input id="nm"></div>
-<div><label for="ar">Your area</label><select id="ar"><option>Concepcion</option><option>Sara</option><option>San Dionisio</option><option>Other</option></select></div>
-<div class="f"><label for="ct">Your email or mobile number</label><input id="ct" placeholder="name@email.com or 09171234567" autocomplete="off"></div>
-<div class="f spc-promo-field">
-<label for="spc-promo-choice">Promo (optional)</label>
-<select id="spc-promo-choice"><option value="">No promo</option><option value="founding-discount">FIRST10 — ₱300 off service</option><option value="founding-home">FIRST10 — Free home service fee</option><option value="referral">Refer a Friend — ₱150 off service</option></select>
-<div id="spc-promo-code-wrap" hidden><label for="spc-promo-code">Promo code</label><input id="spc-promo-code" maxlength="40" autocapitalize="characters" spellcheck="false" placeholder="Enter your promo code"></div>
-<small id="spc-promo-help">Optional. Select a promo to include it in your quote request. Only one promo may be selected; approval and slots are confirmed by Sentekton.</small>
-</div>
+<div><label for="nm" id="spc-name-label">Your name</label><input id="nm"></div>
+<div><label for="ar" id="spc-area-label">Your area</label><select id="ar"><option>Concepcion</option><option>Sara</option><option>San Dionisio</option><option>Other</option></select></div>
+<div class="f"><label for="ct" id="spc-contact-label">Your email or mobile number</label><input id="ct" placeholder="name@email.com or 09171234567" autocomplete="off"></div>
 <div class="f" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" type="button" data-s="mail" id="bMail" disabled>Send by email</button><button class="btn" type="button" data-s="phone" id="bViber" disabled>Send by Viber</button></div>
 <p id="note" role="status">Send request goes straight to our inbox. Text, Viber and Messenger open in your app.</p>
+<div class="f spc-referral-receipt" id="spc-referral-receipt" hidden>
+<span class="spc-receipt-label">Referral claim code</span>
+<div class="spc-claim-row"><input id="spc-claim-code" aria-label="Your referral claim code" readonly><button class="btn alt" type="button" id="spc-copy-code">Copy code</button></div>
+<p id="spc-claim-status" role="status"></p>
+<small>Keep your ticket code. Sentekton will verify the booking, referrer identity and completed payment before paying your ₱150 reward.</small>
+</div>
 </form></div></section>
 </main>
 
@@ -503,43 +536,86 @@ const EJ={s:"service_fzwa5l7",t:"template_wgxs72r",k:"Ijl4VQyQnq2RvdLCu"}; // Em
 const reply=i=>fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(20000),body:JSON.stringify({service_id:EJ.s,template_id:EJ.t,user_id:EJ.k,template_params:i})}).then(async r=>{if(!r.ok)throw new Error(await r.text())});
 const clr=()=>{f.reset();bm.disabled=bv.disabled=true};
 const promoChoice=$("spc-promo-choice"),promoCode=$("spc-promo-code"),promoCodeWrap=$("spc-promo-code-wrap"),promoHelp=$("spc-promo-help");
-const promoNames={"founding-discount":"Founding Client Promo — ₱300 off service","founding-home":"Founding Client Promo — Free home service fee","referral":"Refer a Friend — ₱150 off service"};
+const friendFields=$("spc-referral-fields"),friendName=$("spc-friend-name"),friendContact=$("spc-friend-contact"),friendPermission=$("spc-friend-permission");
+const claimReceipt=$("spc-referral-receipt"),claimCode=$("spc-claim-code"),claimStatus=$("spc-claim-status"),copyCode=$("spc-copy-code");
+const promoNames={"founding-discount":"Founding Client Promo — ₱300 off service","founding-home":"Founding Client Promo — Free home service fee","referral":"Refer a Friend — ₱150 off service for friend; ₱150 reward to referrer after payment"};
 const normalPromoCode=v=>v.trim().toUpperCase();
+const isReferral=()=>promoChoice.value==="referral";
+let referralTicket="",referralDraft="";
 function syncPromo(resetCode=false){
- const v=promoChoice.value;
- promoCodeWrap.hidden=!v;
- promoCode.disabled=!v;
+ const v=promoChoice.value,ref=isReferral(),founding=v==="founding-home"||v==="founding-discount";
+ promoCodeWrap.hidden=!founding;
+ promoCode.disabled=!founding;
  promoCode.removeAttribute("aria-invalid");
- if(!v){promoCode.value="";promoHelp.textContent="Optional. Select a promo to include it in your quote request. Only one promo may be selected; approval and slots are confirmed by Sentekton.";return}
- if(v==="referral"){
-   if(resetCode)promoCode.value="";
-   promoCode.placeholder="REF-SPC-YYMMDD-XXXX";
-   promoHelp.textContent="Enter your friend's confirmed referral code. ₱800 minimum service charge before discount; discount and reward subject to approval.";
- }else{
+ friendFields.hidden=!ref;
+ [friendName,friendContact,friendPermission].forEach(el=>{el.disabled=!ref;el.required=ref;el.removeAttribute("aria-invalid")});
+ $("spc-name-label").textContent=ref?"Your full name (referrer)":"Your name";
+ $("spc-area-label").textContent=ref?"Friend’s area":"Your area";
+ $("spc-contact-label").textContent=ref?"Your email or mobile number (referrer)":"Your email or mobile number";
+ if(!founding)promoCode.value="";
+ if(ref){
+   promoHelp.textContent="No promo code needed. The booking ticket automatically becomes your claim code. ₱800 minimum service charge; reward subject to completed payment and verification.";
+ }else if(founding){
    if(resetCode||!promoCode.value)promoCode.value="FIRST10";
    promoCode.placeholder="FIRST10 or FIRST10-01";
    promoHelp.textContent=v==="founding-home"?"Home-service bookings only. ₱800 minimum service charge before discount. Numbered code and availability will be confirmed.":"₱800 minimum service charge before discount. Use FIRST10 to request a slot or enter your issued numbered code.";
+ }else{
+   promoHelp.textContent="Choose a regular booking or one promo. Approval and availability are confirmed by Sentekton.";
  }
 }
 promoChoice.addEventListener("change",()=>syncPromo(true));
 promoCode.addEventListener("blur",()=>{promoCode.value=normalPromoCode(promoCode.value)});
-f.addEventListener("reset",()=>queueMicrotask(()=>syncPromo(true)));
+f.addEventListener("reset",()=>{referralTicket="";referralDraft="";queueMicrotask(()=>syncPromo(true))});
 document.querySelectorAll("[data-promo-choice]").forEach(a=>a.addEventListener("click",()=>{
  promoChoice.value=a.dataset.promoChoice;syncPromo(true);
  if(promoChoice.value==="founding-home")f.querySelector('input[name="how"][value="Home service"]').checked=true;
+ if(isReferral())friendName.focus({preventScroll:true});
 }));
 syncPromo();
+function contactKey(v){const n=clean(v.trim());return MOBILE.test(n)?(n.startsWith("0")?"63"+n.slice(1):n.replace(/^\+/,"")):v.trim().toLowerCase()}
 function promoValid(){
  const v=promoChoice.value,code=normalPromoCode(promoCode.value);
  if(!v)return true;
+ if(v==="referral"){
+   if(!friendName.value.trim()){say("Please enter your friend’s full name.",1,friendName);return false}
+   const fc=friendContact.value.trim();
+   if(!EMAIL.test(fc)&&!MOBILE.test(clean(fc))){say("Enter your friend’s valid email address or mobile number.",1,friendContact);return false}
+   if(!friendPermission.checked){say("Please confirm that you have your friend’s permission to make this booking.",1,friendPermission);return false}
+   if(!$("nm").value.trim()){say("Please enter your full name as the referrer.",1,$("nm"));return false}
+   if(contactKey(fc)===contactKey(ct.value)){say("Please use separate contact details for yourself and your referred friend.",1,friendContact);return false}
+   return true;
+ }
  if(v==="founding-home"&&f.how.value!=="Home service"){say("The free home service fee applies to home-service bookings only. Select Home service or choose another promo.",1,f.querySelector('input[name="how"][value="Home service"]'));return false}
- if(v==="referral"&&!/^REF-SPC-\d{6}-[A-HJ-NP-Z2-9]{4}$/.test(code)){say("Enter a valid referral code, for example REF-SPC-261228-ABCD.",1,promoCode);return false}
- if(v!=="referral"&&!/^FIRST10(?:-(?:0[1-9]|10))?$/.test(code)){say("Enter FIRST10 or your issued numbered code (FIRST10-01 to FIRST10-10).",1,promoCode);return false}
+ if(!/^FIRST10(?:-(?:0[1-9]|10))?$/.test(code)){say("Enter FIRST10 or your issued numbered code (FIRST10-01 to FIRST10-10).",1,promoCode);return false}
  promoCode.value=code;
  return true;
 }
-function promoLines(){const v=promoChoice.value;return v?["Promo requested: "+promoNames[v],"Promo code: "+normalPromoCode(promoCode.value),"Promo status: Pending Sentekton confirmation"]:[]}
-function msg(){const v=id=>$(id).value.trim()||"-";return["Hi Sentekton PC Care, I would like a quote.","Ticket: "+T,"Option: "+f.how.value,"Service: "+v("svc"),"Device: "+v("dev"),"Problem: "+v("pb"),"Name: "+v("nm"),"Area: "+v("ar"),"Contact: "+ct.value.trim(),...promoLines()].join("\n")}
+function promoLines(){
+ const v=promoChoice.value;
+ if(!v)return [];
+ if(v==="referral")return ["Promo requested: "+promoNames[v],"Referral claim code: "+T,"Friend discount: ₱150 (subject to qualification)", "Referrer reward: ₱150 (after completion and full payment; pending approval)","Permission confirmed: Yes"];
+ return ["Promo requested: "+promoNames[v],"Promo code: "+normalPromoCode(promoCode.value),"Promo status: Pending Sentekton confirmation"];
+}
+function msg(){
+ const v=id=>$(id).value.trim()||"-";
+ const shared=["Ticket: "+T,"Option: "+f.how.value,"Service: "+v("svc"),"Device: "+v("dev"),"Problem: "+v("pb")];
+ if(isReferral())return ["Hi Sentekton PC Care, I am booking a service for my friend.",...shared,"Friend name: "+friendName.value.trim(),"Friend area: "+v("ar"),"Friend contact: "+friendContact.value.trim(),"Referrer name: "+v("nm"),"Referrer contact: "+ct.value.trim(),...promoLines()].join("\n");
+ return ["Hi Sentekton PC Care, I would like a quote.",...shared,"Name: "+v("nm"),"Area: "+v("ar"),"Contact: "+ct.value.trim(),...promoLines()].join("\n");
+}
+function issueTicket(){
+ if(!isReferral())return tk();
+ const signature=JSON.stringify([friendName.value.trim(),contactKey(friendContact.value),$("nm").value.trim(),contactKey(ct.value)]);
+ if(!referralTicket||referralDraft!==signature){referralTicket=tk();referralDraft=signature}
+ return referralTicket;
+}
+function showClaim(ticket,message){
+ claimReceipt.hidden=false;claimCode.defaultValue=ticket;claimCode.value=ticket;claimStatus.textContent=message;
+}
+copyCode.addEventListener("click",async()=>{
+ if(!claimCode.value)return;
+ try{await navigator.clipboard.writeText(claimCode.value);copyCode.textContent="Copied!";setTimeout(()=>copyCode.textContent="Copy code",1600)}
+ catch(e){claimCode.focus();claimCode.select();copyCode.textContent="Select & copy";setTimeout(()=>copyCode.textContent="Copy code",1600)}
+});
 function check(k){const v=ct.value.trim();
 if(!$("pb").value.trim()){say("Please describe the problem so we can prepare a quote.",1,$("pb"));return false}
 if(k==="mail"&&!EMAIL.test(v)){say("That email address does not look right. Use the format name@example.com.",1,ct);return false}
@@ -552,11 +628,17 @@ location.href="viber://chat?number=%2B"+PHONE;say("Your ticket number is "+T+". 
 setTimeout(()=>{document.removeEventListener("visibilitychange",mark);if(opened){setTimeout(clr,4000);return}if(/Android|iPhone|iPad/i.test(navigator.userAgent)){say("Viber did not open, so a text message is opening instead.");location.href="sms:+"+PHONE+"?&body="+encodeURIComponent(m)}else say("If Viber did not open, your message is copied. Please text or call 0961-723-2886.");setTimeout(clr,6000)},2200)}
 const post=m=>{const em=kind()==="mail"?{email:ct.value.trim()}:{},nm=$("nm").value||"Website visitor",sj="New repair request "+T;
 return fetch("https://api.web3forms.com/submit",{method:"POST",keepalive:true,signal:AbortSignal.timeout(20000),headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:WEB3KEY,subject:sj,name:nm,message:m,...em})}).then(r=>r.json()).then(r=>{if(r.success!==true&&r.success!=="true")throw new Error(r.message||"The form service did not accept it")})};
-f.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const k=b.dataset.s;if(!check(k))return;T=tk();const m=msg();
-if(k==="phone"){post(m).catch(()=>{});return viber(m)}
+f.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||b.disabled||!b.dataset.s)return;const k=b.dataset.s;if(!check(k))return;const ref=isReferral();T=issueTicket();const ticket=T,m=msg();
+if(ref)showClaim(ticket,"Your claim code has been generated. The request is being submitted; keep this code for verification.");
+if(k==="phone"){
+ if(!ref){post(m).catch(()=>{});return viber(m)}
+ bv.disabled=true;
+ post(m).then(()=>{if(claimCode.value===ticket)showClaim(ticket,"Request received. Save this claim code; reward is pending job completion, payment and verification.")}).catch(()=>{if(claimCode.value===ticket)showClaim(ticket,"Inbox delivery could not be confirmed. Send the Viber/SMS message with this same claim code so Sentekton can verify your request.")});
+ return viber(m)
+}
 b.disabled=true;say("Sending... this can take up to 20 seconds. Please keep this page open.");
-const info={to_email:ct.value.trim(),name:$("nm").value.trim()||"there",ticket:T,service:$("svc").value,device:$("dev").value.trim()||"-"};try{await post(m);let em="A confirmation email is on its way, so please check your inbox and spam folder.";try{await reply(info)}catch(e){em="(Confirmation email could not be sent: "+(e.message||"network problem")+")"}clr();say("Sent. Your ticket number is "+T+". "+em+" We will reply soon.")}
-catch(x){b.disabled=false;sync();if(x&&x.name==="TimeoutError")say("Your request may have been sent, but the form service did not confirm. If you do not hear from us, please text or call 0961-723-2886.");else say("Could not send ("+(x&&x.message?x.message:"network problem")+"). Please try again or use Viber.",1)}});
+const info={to_email:ct.value.trim(),name:$("nm").value.trim()||"there",ticket:T,service:$("svc").value,device:$("dev").value.trim()||"-",...(ref?{referral_claim_code:ticket,friend_name:friendName.value.trim()}: {})};try{await post(m);if(ref)showClaim(ticket,"Request received. Save this claim code; reward is pending job completion, payment and verification.");let em="A confirmation email is on its way, so please check your inbox and spam folder.";try{await reply(info)}catch(e){em="(Confirmation email could not be sent: "+(e.message||"network problem")+")"}clr();say("Sent. Your ticket number is "+ticket+(ref?" — this is also your referral claim code. ":". ")+em+" We will reply soon.")}
+catch(x){if(ref)showClaim(ticket,"Delivery has not been confirmed. Keep this code and retry with the same details or contact Sentekton before making another booking.");b.disabled=false;sync();if(x&&x.name==="TimeoutError")say("Your request may have been sent, but the form service did not confirm. If you do not hear from us, please text or call 0961-723-2886.");else say("Could not send ("+(x&&x.message?x.message:"network problem")+"). Please try again or use Viber.",1)}});
 </script>
 <script>
 (()=>{const b=document.querySelector('.hero-toggle');b.addEventListener('click',()=>{const expanded=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!expanded));b.querySelector('.toggle-label').textContent=expanded?'Expand hero':'Collapse hero';});})();
