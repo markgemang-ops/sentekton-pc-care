@@ -180,6 +180,22 @@ main>section:not(.dark) .w>.lead{
 @media(hover:hover) and (pointer:fine){.hero .ambient-spotlight{animation:none;transform:translate3d(calc(var(--spot-x,50vw) - 60vw),calc(var(--spot-y,30vh) - 50vh),0);transition:transform .38s ease-out}}
 @media(prefers-reduced-motion:reduce){.hero .ambient-spotlight{animation:none;transition:none;transform:translate3d(-10vw,-20vh,0)}}
 </style>
+<style>
+.n{font-size:.78em;font-style:italic;color:#FF6B6B;font-weight:400}
+.promo{display:inline-block;margin-top:18px;padding:8px 18px;border:1px dashed var(--cy);border-radius:999px;color:#fff;text-decoration:none;font-weight:500}
+.og{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.big{grid-row:span 2;padding:38px;border-radius:8px;background:linear-gradient(160deg,#0F1B2D,#14264a);border:2px solid var(--cy);box-shadow:0 0 0 6px #00e5ff14,0 0 40px #00e5ff30;display:flex;flex-direction:column;gap:14px;justify-content:center;align-items:flex-start;animation:glow 3s ease-in-out infinite}
+.big .tag{font:700 clamp(44px,7vw,84px)/1 'Space Grotesk';color:var(--cy)}
+.big p{font-size:20px;color:#fff;max-width:30ch}
+.perk{padding:28px;border:1px solid #ffffff26;border-radius:8px;background:#0F1B2Dcc}
+.perk h3{font-size:22px;margin-bottom:10px}
+.perk ul{margin:0 0 0 18px;color:var(--mute)}.perk li{margin:7px 0}
+.perk p{color:var(--mute)}.yrs{font:700 36px 'Space Grotesk';color:var(--pu)!important;margin-bottom:6px}
+.perk.wide{grid-column:1/-1}.perk.wide ul{columns:2;column-gap:40px}
+@keyframes glow{50%{box-shadow:0 0 0 6px #00e5ff26,0 0 56px #00e5ff55}}
+@media(max-width:860px){.og{grid-template-columns:1fr}.big{grid-row:auto;padding:28px}.perk.wide ul{columns:1}}
+@media(prefers-reduced-motion:reduce){.big{animation:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#B26BFF"/></linearGradient>
@@ -190,7 +206,7 @@ main>section:not(.dark) .w>.lead{
 
 <header><div class="w">
 <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 240 240" aria-hidden="true"><path d="M49 191A100 100 0 1 1 191 191" fill="none" stroke="url(#g)" stroke-width="20" stroke-linecap="round"/><rect x="82" y="84" width="76" height="50" rx="5" fill="none" stroke="#fff" stroke-width="12"/></svg>Sentekton PC Care</a>
-<nav><a href="#services">Services</a><a href="#options">How it works</a><a href="#process">Booking</a><a href="#faq">FAQ</a></nav>
+<nav><a href="#offers">Offers</a><a href="#services">Services</a><a href="#options">How it works</a><a href="#process">Booking</a><a href="#faq">FAQ</a></nav>
 <a class="btn" href="#contact">Book now</a></div></header>
 
 <main id="home">
@@ -202,10 +218,21 @@ main>section:not(.dark) .w>.lead{
 <h1>Your PC, running right again.</h1>
 <p>Windows installs, virus removal, data backup and repairs for homes and small offices in Sara, Concepcion and San Dionisio, Iloilo.</p>
 <div class="row"><a class="btn" href="#services">See what we fix</a><a class="btn alt" href="#contact">Get a quote</a></div>
+<a class="promo" href="#offers">Free checkup and free software with every Windows reformat</a>
 </div></div>
 
 <div class="hero-space" id="hero-space" aria-hidden="true"></div>
 <div class="hero-control"><button type="button" class="hero-toggle" aria-expanded="true" aria-controls="hero-space"><span class="arrow" aria-hidden="true">↑</span> <span class="toggle-label">Collapse hero</span></button></div>
+<section id="offers" class="dark"><div class="w">
+<h2>Free with every job.</h2>
+<p class="lead">Clear perks that come with our service, so you know what you get before you book.</p>
+<div class="og">
+<div class="big"><span class="tag">Free checkup!</span><p>We check your PC first and tell you exactly what it needs.</p><span class="n">(both drop-off and home service; service fee still applies)</span><a class="btn" href="#contact">Book a free checkup</a></div>
+<div class="perk"><h3>Windows re-format includes free software installation</h3><ul><li>Microsoft Office: Excel, Word, PowerPoint and more <span class="n">(installation only, license not included)</span></li><li>Peripheral drivers for your laptop or desktop</li><li>Other drivers on request <span class="n">(depends on availability)</span></li><li>Anti-virus software <span class="n">(if needed)</span></li></ul></div>
+<div class="perk"><h3>After-service warranty</h3><p class="yrs">1 to 3 months</p><p>If a problem comes back after we fix it, we make it right. <span class="n">(if issues are covered from the services availed)</span></p></div>
+<div class="perk wide"><h3>Also included with every request</h3><ul><li>Free quote first: you approve the price before any work starts</li><li>A ticket number for every request, so your job is easy to follow up</li><li>Your files backed up before we touch anything</li><li>Honest advice on upgrades, with no pressure to buy</li></ul></div>
+</div></div></section>
+
 <section id="services"><div class="w">
 <h2>What we fix.</h2>
 <p class="lead">Slow, infected, or won't start? These are the jobs we handle most.</p>
