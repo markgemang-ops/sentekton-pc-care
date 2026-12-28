@@ -286,6 +286,40 @@ main section.dark .lead:hover{color:#fff;text-shadow:0 0 12px #00e5ffcc,0 0 28px
 @media(hover:hover){#offers .promo-video-block:hover{border-color:#00e5ff88;box-shadow:0 0 28px #00e5ff22,0 0 50px #b26bff14}}
 @media(prefers-reduced-motion:reduce){#offers .promo-video-block{transition:none}}
 </style>
+<style id="spc-promotions-style">
+#promotions{padding:clamp(48px,7vw,84px) 0;scroll-margin-top:68px}
+#promotions .lead{margin-bottom:28px}
+.spc-promos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.spc-promo-card{display:flex;flex-direction:column;gap:16px;padding:clamp(20px,3vw,34px);border-radius:18px;border:1px solid #00e5ff55;background:linear-gradient(145deg,#122740f2,#0b1426f5);box-shadow:0 14px 38px #0004;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.spc-promo-card.referral-card{border-color:#b26bff77;background:linear-gradient(145deg,#201c3bf5,#0b1426f5)}
+.spc-promo-tag{font:700 12px 'Space Grotesk',Arial,sans-serif;letter-spacing:.1em;color:var(--cy)}
+.referral-card .spc-promo-tag{color:#d3a6ff}
+.spc-promo-card h3{font-size:clamp(24px,3vw,31px);color:#fff}
+.spc-offer{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 10px;font-family:'Space Grotesk',Arial,sans-serif;line-height:1.2}
+.spc-offer strong{font-size:clamp(24px,3vw,34px);color:var(--cy)}
+.referral-card .spc-offer strong{color:#d3a6ff}
+.spc-offer span{font-size:15px;color:#e2e8f0}
+.spc-promo-card p,.spc-promo-card li{color:#d5e1ef}
+.spc-code{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:12px 15px;border:1px dashed #00e5ff88;border-radius:10px;color:#cbd9eb}
+.spc-code strong{font:700 19px 'Space Grotesk',Arial,sans-serif;color:#fff;overflow-wrap:anywhere}
+.spc-code strong span{font-size:16px}
+.referral-card .spc-code{border-color:#b26bffaa}
+.spc-promo-card ul{padding-left:20px;font-size:15px;display:grid;gap:8px}
+.spc-promo-card li::marker{color:var(--cy)}
+.referral-card li::marker{color:#d3a6ff}
+.spc-promo-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.spc-promo-actions .btn{font-size:14px;padding:12px 16px;text-align:center}
+.spc-promo-note{font-size:14px;color:#d1deed;margin-top:20px}
+.promo-launch strong{color:var(--cy);white-space:nowrap}
+#q .spc-promo-field{padding:13px;border:1px solid #00e5ff44;border-radius:10px;background:#0b1a2c}
+#q .spc-promo-field label{font-weight:600}
+#q .spc-promo-field small{display:block;color:#b9c9db;line-height:1.5;margin-top:8px;font-size:13px}
+#q #spc-promo-code-wrap{margin-top:12px}
+#q #spc-promo-code-wrap[hidden]{display:none}
+@media(hover:hover) and (pointer:fine){.spc-promo-card:hover{transform:translateY(-4px);border-color:#00e5ff;box-shadow:0 14px 40px #00e5ff28}.spc-promo-card.referral-card:hover{border-color:#b26bff;box-shadow:0 14px 40px #b26bff35}}
+@media(max-width:800px){.spc-promos{grid-template-columns:1fr}.spc-promo-actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.spc-promo-card{transition:none!important;transform:none!important}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#B26BFF"/></linearGradient>
@@ -308,11 +342,37 @@ main section.dark .lead:hover{color:#fff;text-shadow:0 0 12px #00e5ffcc,0 0 28px
 <h1><span class="hero-word"><span>Your</span></span> <span class="hero-word"><span>PC,</span></span> <span class="hero-word"><span>running</span></span> <span class="hero-word"><span>right</span></span> <span class="hero-word"><span>again.</span></span></h1>
 <p><span class="hero-word"><span>Windows</span></span> <span class="hero-word"><span>installs,</span></span> <span class="hero-word"><span>virus</span></span> <span class="hero-word"><span>removal,</span></span> <span class="hero-word"><span>data</span></span> <span class="hero-word"><span>backup</span></span> <span class="hero-word"><span>and</span></span> <span class="hero-word"><span>repairs</span></span> <span class="hero-word"><span>for</span></span> <span class="hero-word"><span>homes</span></span> <span class="hero-word"><span>and</span></span> <span class="hero-word"><span>small</span></span> <span class="hero-word"><span>offices</span></span> <span class="hero-word"><span>in</span></span> <span class="hero-word"><span>Sara,</span></span> <span class="hero-word"><span>Concepcion</span></span> <span class="hero-word"><span>and</span></span> <span class="hero-word"><span>San</span></span> <span class="hero-word"><span>Dionisio,</span></span> <span class="hero-word"><span>Iloilo.</span></span></p>
 <div class="row"><a class="btn" href="#services">See what we fix</a><a class="btn alt" href="#contact">Get a quote</a></div>
-<a class="promo" href="#offers">Free checkup and free software with every Windows reformat</a>
+<a class="promo promo-launch" href="#promotions">First 10 clients: ₱300 off or a free home service fee. Use code <strong>FIRST10</strong>.</a>
 </div></div>
 
 <div class="hero-space" id="hero-space" aria-hidden="true"></div>
 <div class="hero-control"><button type="button" class="hero-toggle" aria-expanded="true" aria-controls="hero-space"><span class="arrow" aria-hidden="true">↑</span> <span class="toggle-label">Collapse hero</span></button></div>
+<section id="promotions" class="dark"><div class="w">
+<h2>Special promotions.</h2>
+<p class="lead">Save on your next PC service, or earn by referring a friend. All promo claims are subject to confirmation before work starts.</p>
+<div class="spc-promos">
+<article class="spc-promo-card founding-card">
+<span class="spc-promo-tag">FIRST 10 CLIENTS ONLY</span>
+<h3>Founding Client Promo</h3>
+<div class="spc-offer"><strong>₱300 OFF</strong><span>or</span><strong>FREE home service fee</strong></div>
+<p>Choose one benefit when you book a qualifying PC service.</p>
+<div class="spc-code"><span>Request code</span><strong>FIRST10</strong></div>
+<ul><li>One use per client; limited to the first 10 confirmed qualifying bookings, subject to availability.</li><li>Minimum ₱800 quoted service charge before discounts. The ₱300 discount applies to service charges only; the free checkup remains free.</li><li>Home service fee waiver applies to home-service bookings only.</li><li>Numbered codes FIRST10-01 to FIRST10-10 are issued by Sentekton after confirmation and expire 30 days from issuance.</li><li>Cannot be combined with another promotional discount.</li></ul>
+<div class="spc-promo-actions"><a class="btn" href="#contact" data-promo-choice="founding-discount">Claim ₱300 off</a><a class="btn alt" href="#contact" data-promo-choice="founding-home">Request free home service fee</a></div>
+</article>
+<article class="spc-promo-card referral-card">
+<span class="spc-promo-tag">REFER &amp; EARN</span>
+<h3>Refer a Friend Promo</h3>
+<div class="spc-offer"><strong>₱150 reward</strong><span>for you +</span><strong>₱150 OFF</strong><span>for your friend</span></div>
+<p>Share your referral code with a new client. You earn ₱150 after their qualifying job is completed and fully paid.</p>
+<div class="spc-code"><span>Your code format</span><strong>REF-<span>YOUR TICKET NO.</span></strong></div>
+<ul><li>Ask Sentekton to confirm your referral code based on a completed, paid service ticket. Example: REF-SPC-261228-ABCD.</li><li>New clients enter the referral code when requesting a quote. The ₱150 service discount is subject to verification.</li><li>Minimum ₱800 quoted service charge before discounts. One referral discount per new client; no self-referrals or duplicate claims.</li><li>One ₱150 reward per eligible referred client, payable after the referred job is completed and fully paid. Multiple successful new-client referrals are welcome.</li><li>Cannot be combined with another promotional discount.</li></ul>
+<div class="spc-promo-actions"><a class="btn" href="#contact" data-promo-choice="referral">Use a referral code</a><a class="btn alt" href="tel:+639617232886">Ask for your referral code</a></div>
+</article>
+</div>
+<p class="spc-promo-note">Regular free checkups and applicable after-service warranty remain available. Promotional discounts and rewards are confirmed manually; sending a request does not reserve a slot or guarantee a discount.</p>
+</div></section>
+
 <section id="offers" class="dark"><div class="w">
 <h2>Free with every job.</h2>
 <p class="lead">Clear perks that come with our service, so you know what you get before you book.</p>
@@ -411,6 +471,12 @@ Your browser does not support embedded video. <a href="sentekton-promo.mp4">Down
 <div><label for="nm">Your name</label><input id="nm"></div>
 <div><label for="ar">Your area</label><select id="ar"><option>Concepcion</option><option>Sara</option><option>San Dionisio</option><option>Other</option></select></div>
 <div class="f"><label for="ct">Your email or mobile number</label><input id="ct" placeholder="name@email.com or 09171234567" autocomplete="off"></div>
+<div class="f spc-promo-field">
+<label for="spc-promo-choice">Promo (optional)</label>
+<select id="spc-promo-choice"><option value="">No promo</option><option value="founding-discount">FIRST10 — ₱300 off service</option><option value="founding-home">FIRST10 — Free home service fee</option><option value="referral">Refer a Friend — ₱150 off service</option></select>
+<div id="spc-promo-code-wrap" hidden><label for="spc-promo-code">Promo code</label><input id="spc-promo-code" maxlength="40" autocapitalize="characters" spellcheck="false" placeholder="Enter your promo code"></div>
+<small id="spc-promo-help">Optional. Select a promo to include it in your quote request. Only one promo may be selected; approval and slots are confirmed by Sentekton.</small>
+</div>
 <div class="f" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" type="button" data-s="mail" id="bMail" disabled>Send by email</button><button class="btn" type="button" data-s="phone" id="bViber" disabled>Send by Viber</button></div>
 <p id="note" role="status">Send request goes straight to our inbox. Text, Viber and Messenger open in your app.</p>
 </form></div></section>
@@ -436,12 +502,49 @@ const tk=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0"),r=Array.from(cry
 const EJ={s:"service_fzwa5l7",t:"template_wgxs72r",k:"Ijl4VQyQnq2RvdLCu"}; // EmailJS auto-reply
 const reply=i=>fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(20000),body:JSON.stringify({service_id:EJ.s,template_id:EJ.t,user_id:EJ.k,template_params:i})}).then(async r=>{if(!r.ok)throw new Error(await r.text())});
 const clr=()=>{f.reset();bm.disabled=bv.disabled=true};
-function msg(){const v=id=>$(id).value.trim()||"-";return["Hi Sentekton PC Care, I would like a quote.","Ticket: "+T,"Option: "+f.how.value,"Service: "+v("svc"),"Device: "+v("dev"),"Problem: "+v("pb"),"Name: "+v("nm"),"Area: "+v("ar"),"Contact: "+ct.value.trim()].join("\n")}
+const promoChoice=$("spc-promo-choice"),promoCode=$("spc-promo-code"),promoCodeWrap=$("spc-promo-code-wrap"),promoHelp=$("spc-promo-help");
+const promoNames={"founding-discount":"Founding Client Promo — ₱300 off service","founding-home":"Founding Client Promo — Free home service fee","referral":"Refer a Friend — ₱150 off service"};
+const normalPromoCode=v=>v.trim().toUpperCase();
+function syncPromo(resetCode=false){
+ const v=promoChoice.value;
+ promoCodeWrap.hidden=!v;
+ promoCode.disabled=!v;
+ promoCode.removeAttribute("aria-invalid");
+ if(!v){promoCode.value="";promoHelp.textContent="Optional. Select a promo to include it in your quote request. Only one promo may be selected; approval and slots are confirmed by Sentekton.";return}
+ if(v==="referral"){
+   if(resetCode)promoCode.value="";
+   promoCode.placeholder="REF-SPC-YYMMDD-XXXX";
+   promoHelp.textContent="Enter your friend's confirmed referral code. ₱800 minimum service charge before discount; discount and reward subject to approval.";
+ }else{
+   if(resetCode||!promoCode.value)promoCode.value="FIRST10";
+   promoCode.placeholder="FIRST10 or FIRST10-01";
+   promoHelp.textContent=v==="founding-home"?"Home-service bookings only. ₱800 minimum service charge before discount. Numbered code and availability will be confirmed.":"₱800 minimum service charge before discount. Use FIRST10 to request a slot or enter your issued numbered code.";
+ }
+}
+promoChoice.addEventListener("change",()=>syncPromo(true));
+promoCode.addEventListener("blur",()=>{promoCode.value=normalPromoCode(promoCode.value)});
+f.addEventListener("reset",()=>queueMicrotask(()=>syncPromo(true)));
+document.querySelectorAll("[data-promo-choice]").forEach(a=>a.addEventListener("click",()=>{
+ promoChoice.value=a.dataset.promoChoice;syncPromo(true);
+ if(promoChoice.value==="founding-home")f.querySelector('input[name="how"][value="Home service"]').checked=true;
+}));
+syncPromo();
+function promoValid(){
+ const v=promoChoice.value,code=normalPromoCode(promoCode.value);
+ if(!v)return true;
+ if(v==="founding-home"&&f.how.value!=="Home service"){say("The free home service fee applies to home-service bookings only. Select Home service or choose another promo.",1,f.querySelector('input[name="how"][value="Home service"]'));return false}
+ if(v==="referral"&&!/^REF-SPC-\d{6}-[A-HJ-NP-Z2-9]{4}$/.test(code)){say("Enter a valid referral code, for example REF-SPC-261228-ABCD.",1,promoCode);return false}
+ if(v!=="referral"&&!/^FIRST10(?:-(?:0[1-9]|10))?$/.test(code)){say("Enter FIRST10 or your issued numbered code (FIRST10-01 to FIRST10-10).",1,promoCode);return false}
+ promoCode.value=code;
+ return true;
+}
+function promoLines(){const v=promoChoice.value;return v?["Promo requested: "+promoNames[v],"Promo code: "+normalPromoCode(promoCode.value),"Promo status: Pending Sentekton confirmation"]:[]}
+function msg(){const v=id=>$(id).value.trim()||"-";return["Hi Sentekton PC Care, I would like a quote.","Ticket: "+T,"Option: "+f.how.value,"Service: "+v("svc"),"Device: "+v("dev"),"Problem: "+v("pb"),"Name: "+v("nm"),"Area: "+v("ar"),"Contact: "+ct.value.trim(),...promoLines()].join("\n")}
 function check(k){const v=ct.value.trim();
 if(!$("pb").value.trim()){say("Please describe the problem so we can prepare a quote.",1,$("pb"));return false}
 if(k==="mail"&&!EMAIL.test(v)){say("That email address does not look right. Use the format name@example.com.",1,ct);return false}
 if(k==="phone"&&!MOBILE.test(clean(v))){say("That mobile number does not look right. Use 09171234567 or +639171234567.",1,ct);return false}
-return true}
+return promoValid()}
 function viber(m){let opened=false;const mark=()=>{if(document.hidden)opened=true};
 document.addEventListener("visibilitychange",mark);addEventListener("blur",()=>opened=true,{once:true});
 if(navigator.clipboard)navigator.clipboard.writeText(m).catch(()=>{});
