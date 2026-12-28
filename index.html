@@ -272,6 +272,53 @@ footer a:hover { color: var(--cy); }
   }
 }
 
+
+/* Hero illustration sizing and visibility control */
+.hero .laptop {
+  width: min(410px, 47vw);
+  opacity: .9;
+  transition: opacity .35s ease, transform .45s cubic-bezier(.2,.75,.25,1);
+}
+.hero .laptop.is-hidden {
+  opacity: 0;
+  transform: translate(24px, 10px) scale(.94);
+  pointer-events: none;
+}
+.hero-visual-toggle {
+  position: absolute;
+  z-index: 2;
+  right: max(24px, calc((100vw - 1160px) / 2 + 24px));
+  bottom: 24px;
+  padding: 9px 15px;
+  border: 1px solid #ffffff55;
+  border-radius: 999px;
+  background: #0f1b2dcc;
+  color: #fff;
+  font: 500 13px 'IBM Plex Sans', Arial, sans-serif;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: color .2s ease, background .2s ease, border-color .2s ease,
+              transform .2s ease;
+}
+.hero-visual-toggle:hover {
+  color: var(--ink);
+  background: var(--cy);
+  border-color: var(--cy);
+  transform: translateY(-2px);
+}
+.hero-visual-toggle:focus-visible {
+  outline: 3px solid var(--cy);
+  outline-offset: 4px;
+}
+@media (max-width: 860px) {
+  .hero .laptop { width: min(340px, 55vw); }
+  .hero-visual-toggle { right: 24px; bottom: 18px; }
+}
+@media (max-width: 520px) {
+  .hero .laptop { width: min(270px, 68vw); }
+  .hero-visual-toggle { right: 18px; bottom: 14px; }
+}
+
 </style>
 </head>
 <body>
@@ -287,7 +334,9 @@ footer a:hover { color: var(--cy); }
 <a class="btn" href="#contact">Book now</a></div></header>
 
 <main id="home">
-<div class="hero"><svg class="laptop" viewBox="0 0 520 360" aria-hidden="true"><rect x="110" y="40" width="300" height="190" rx="14" fill="#0B1426" stroke="#fff" stroke-width="8"/><path d="M60 250h400l24 34H36Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="150,190 200,140 240,170 300,100 370,100" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 300A230 230 0 1 1 460 300" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="880 1100" transform="translate(0 -10)"/></svg>
+<div class="hero"><svg class="laptop" id="heroLaptop" viewBox="0 0 520 360" aria-hidden="true"><rect x="110" y="40" width="300" height="190" rx="14" fill="#0B1426" stroke="#fff" stroke-width="8"/><path d="M60 250h400l24 34H36Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="150,190 200,140 240,170 300,100 370,100" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 300A230 230 0 1 1 460 300" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="880 1100" transform="translate(0 -10)"/></svg>
+<button class="hero-visual-toggle" id="heroVisualToggle" type="button"
+        aria-controls="heroLaptop" aria-pressed="false">Hide illustration</button>
 <div class="w">
 <div class="mark" aria-label="Sentekton">SENT<svg viewBox="0 0 240 240" aria-hidden="true"><path d="M49 191A100 100 0 1 1 191 191" fill="none" stroke="url(#g)" stroke-width="30" stroke-linecap="round" stroke-dasharray="377 471"/><path d="M120 128 160 78" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="120" cy="128" r="14" fill="#fff"/></svg>KT<span style="margin-left:-.02em">ON</span></div>
 <div class="sub">PC CARE</div>
@@ -414,5 +463,20 @@ b.disabled=true;say("Sending... this can take up to 20 seconds. Please keep this
 const info={to_email:ct.value.trim(),name:$("nm").value.trim()||"there",ticket:T,service:$("svc").value,device:$("dev").value.trim()||"-"};try{await post(m);let em="A confirmation email is on its way, so please check your inbox and spam folder.";try{await reply(info)}catch(e){em="(Confirmation email could not be sent: "+(e.message||"network problem")+")"}clr();say("Sent. Your ticket number is "+T+". "+em+" We will reply soon.")}
 catch(x){b.disabled=false;sync();if(x&&x.name==="TimeoutError")say("Your request may have been sent, but the form service did not confirm. If you do not hear from us, please text or call 0961-723-2886.");else say("Could not send ("+(x&&x.message?x.message:"network problem")+"). Please try again or use Viber.",1)}});
 </script>
+
+<script>
+(() => {
+  const illustration = document.getElementById("heroLaptop");
+  const toggle = document.getElementById("heroVisualToggle");
+  if (!illustration || !toggle) return;
+
+  toggle.addEventListener("click", () => {
+    const hidden = illustration.classList.toggle("is-hidden");
+    toggle.textContent = hidden ? "Show illustration" : "Hide illustration";
+    toggle.setAttribute("aria-pressed", String(hidden));
+  });
+})();
+</script>
+
 </body>
 </html>
