@@ -171,6 +171,13 @@ main>section:not(.dark) .w>.lead{
   #services .card p { max-width: 100%; }
 }
 </style>
+
+<style id="ambient-spotlight-style">
+.hero .ambient-spotlight{position:absolute;left:0;top:0;width:120vw;height:100vh;pointer-events:none;background:radial-gradient(ellipse at center,rgba(170,235,255,.17),rgba(50,145,255,.09) 32%,transparent 70%);transform:translate3d(-10vw,-20vh,0);will-change:transform;animation:ambient-roam 24s ease-in-out infinite}
+@keyframes ambient-roam{0%,100%{transform:translate3d(-10vw,-20vh,0)}20%{transform:translate3d(30vw,-40vh,0)}40%{transform:translate3d(25vw,35vh,0)}60%{transform:translate3d(-45vw,30vh,0)}80%{transform:translate3d(-50vw,-35vh,0)}}
+@media(hover:hover) and (pointer:fine){.hero .ambient-spotlight{animation:none;transform:translate3d(calc(var(--spot-x,50vw) - 60vw),calc(var(--spot-y,30vh) - 50vh),0);transition:transform .38s ease-out}}
+@media(prefers-reduced-motion:reduce){.hero .ambient-spotlight{animation:none;transition:none;transform:translate3d(-10vw,-20vh,0)}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#B26BFF"/></linearGradient>
@@ -185,7 +192,7 @@ main>section:not(.dark) .w>.lead{
 <a class="btn" href="#contact">Book now</a></div></header>
 
 <main id="home">
-<div class="hero"><svg class="laptop" viewBox="0 0 520 360" aria-hidden="true"><rect x="110" y="40" width="300" height="190" rx="14" fill="#0B1426" stroke="#fff" stroke-width="8"/><path d="M60 250h400l24 34H36Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="150,190 200,140 240,170 300,100 370,100" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline class="data-flow" points="150,190 200,140 240,170 300,100 370,100" pathLength="304" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<div class="hero"><div class="ambient-spotlight" aria-hidden="true"></div><svg class="laptop" viewBox="0 0 520 360" aria-hidden="true"><rect x="110" y="40" width="300" height="190" rx="14" fill="#0B1426" stroke="#fff" stroke-width="8"/><path d="M60 250h400l24 34H36Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="150,190 200,140 240,170 300,100 370,100" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline class="data-flow" points="150,190 200,140 240,170 300,100 370,100" pathLength="304" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
 <path d="M60 300A230 230 0 1 1 460 300" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="880 1100" transform="translate(0 -10)"/></svg>
 <div class="w">
 <div class="mark" aria-label="Sentekton">SENT<svg viewBox="0 0 240 240" aria-hidden="true"><path d="M49 191A100 100 0 1 1 191 191" fill="none" stroke="url(#g)" stroke-width="30" stroke-linecap="round" stroke-dasharray="377 471"/><path d="M120 128 160 78" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="120" cy="128" r="14" fill="#fff"/></svg>KT<span style="margin-left:-.02em">ON</span></div>
@@ -353,6 +360,10 @@ catch(x){b.disabled=false;sync();if(x&&x.name==="TimeoutError")say("Your request
     detail.addEventListener('toggle', () => { if (!animation) target = detail.open; });
   });
 })();
+</script>
+
+<script id="ambient-spotlight-script">
+(()=>{const light=document.querySelector('.ambient-spotlight');const desktop=matchMedia('(hover:hover) and (pointer:fine)');const reduced=matchMedia('(prefers-reduced-motion:reduce)');window.addEventListener('pointermove',e=>{if(!desktop.matches||reduced.matches||e.pointerType==='touch')return;light.style.setProperty('--spot-x',e.clientX+'px');light.style.setProperty('--spot-y',e.clientY+'px');},{passive:true});})();
 </script>
 </body>
 </html>
