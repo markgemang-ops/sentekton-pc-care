@@ -162,6 +162,14 @@ main>section:not(.dark) .w>.lead{
 #faq details[open]:not(.faq-closing) > summary::after { transform:rotate(225deg); }
 #faq .faq-answer { overflow:hidden; display:flow-root; }
 @media(prefers-reduced-motion:reduce){#faq details > summary::after{transition:none}}
+
+/* Mobile service cards: keep icons in their own layout row. */
+@media (max-width: 860px) {
+  #services .card { min-height: 0; padding: 24px; justify-content: flex-start; }
+  #services .card .ico { position: static; inset: auto; width: 64px; height: 64px; flex: 0 0 auto; align-self: flex-end; margin: 0 0 20px; }
+  #services .card h3 { font-size: clamp(21px, 5.5vw, 28px); line-height: 1.2; }
+  #services .card p { max-width: 100%; }
+}
 </style>
 </head>
 <body>
