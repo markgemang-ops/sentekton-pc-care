@@ -352,6 +352,24 @@ footer a:hover { color: var(--cy); }
   }
 }
 
+
+/* Continuous data-flow animation inside the laptop chart */
+.laptop .data-flow {
+  filter: drop-shadow(0 0 5px #b8ffffaa);
+  animation: chart-data-flow 1.65s linear infinite;
+}
+.laptop .data-packet {
+  filter: drop-shadow(0 0 5px #00e5ff);
+}
+.laptop .packet-two { filter: drop-shadow(0 0 6px #ffffff); }
+@keyframes chart-data-flow {
+  to { stroke-dashoffset: -110; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .laptop .data-flow { animation: none; }
+  .laptop .data-packet { display: none; }
+}
+
 </style>
 </head>
 <body>
@@ -367,7 +385,19 @@ footer a:hover { color: var(--cy); }
 <a class="btn" href="#contact">Book now</a></div></header>
 
 <main id="home">
-<div class="hero" id="homeHero"><svg class="laptop" viewBox="0 0 520 360" aria-hidden="true"><rect x="110" y="40" width="300" height="190" rx="14" fill="#0B1426" stroke="#fff" stroke-width="8"/><path d="M60 250h400l24 34H36Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="150,190 200,140 240,170 300,100 370,100" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 300A230 230 0 1 1 460 300" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="880 1100" transform="translate(0 -10)"/></svg>
+<div class="hero" id="homeHero"><svg class="laptop" viewBox="0 0 520 360" aria-hidden="true"><rect x="110" y="40" width="300" height="190" rx="14" fill="#0B1426" stroke="#fff" stroke-width="8"/><path d="M60 250h400l24 34H36Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="150,190 200,140 240,170 300,100 370,100" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="data-flow" d="M150 190 L200 140 L240 170 L300 100 L370 100" fill="none" stroke="#D9FFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="15 95"/>
+<circle class="data-packet" r="5" fill="#FFFFFF">
+  <animateMotion dur="3.8s" repeatCount="indefinite" rotate="auto">
+    <mpath href="#chartDataPath"/>
+  </animateMotion>
+</circle>
+<circle class="data-packet packet-two" r="3.5" fill="#00E5FF">
+  <animateMotion dur="3.8s" begin="-1.9s" repeatCount="indefinite" rotate="auto">
+    <mpath href="#chartDataPath"/>
+  </animateMotion>
+</circle>
+<path id="chartDataPath" d="M150 190 L200 140 L240 170 L300 100 L370 100" fill="none" stroke="none"/><path d="M60 300A230 230 0 1 1 460 300" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="880 1100" transform="translate(0 -10)"/></svg>
 <div class="w">
 <div class="mark" aria-label="Sentekton">SENT<svg viewBox="0 0 240 240" aria-hidden="true"><path d="M49 191A100 100 0 1 1 191 191" fill="none" stroke="url(#g)" stroke-width="30" stroke-linecap="round" stroke-dasharray="377 471"/><path d="M120 128 160 78" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="120" cy="128" r="14" fill="#fff"/></svg>KT<span style="margin-left:-.02em">ON</span></div>
 <div class="sub">PC CARE</div>
