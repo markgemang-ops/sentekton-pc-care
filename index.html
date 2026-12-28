@@ -85,347 +85,83 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:860px){nav{display:none}.card,.card:nth-child(n){grid-column:span 12}.opt,.svc,.steps,.about,.ct{grid-template-columns:1fr}.opt div+div{padding-left:0;border-left:0;border-top:1px solid #ffffff2e}.laptop{opacity:.25}section{padding:70px 0}form .f,form>div{grid-column:span 2}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* ===== Visual polish: motion and hover states (CSS only) ===== */
-:root {
-  --ease-out: cubic-bezier(.2,.75,.25,1);
-}
-body { overflow-x: hidden; }
-::selection { background: var(--cy); color: var(--ink); }
+/* Fixed live hero and scrolling glass layers */
+main{position:relative;z-index:0}
+.hero{position:fixed;inset:0;z-index:-1;min-height:0;height:100%;padding:100px 0 64px}
+.hero-space{height:calc(100svh - 96px);min-height:440px;pointer-events:none;transition:height .65s ease,min-height .65s ease}
+.hero-control{position:relative;z-index:1;text-align:center;height:58px;padding:8px;background:#070B1433}
+.hero-toggle{color:#fff;background:#0F1B2De6;border:1px solid #00E5FF88;border-radius:999px;padding:8px 22px;font:600 15px 'Space Grotesk',sans-serif;cursor:pointer}
+.hero-toggle .arrow{display:inline-block;transition:transform .65s ease}
+main:has(.hero-toggle[aria-expanded="false"]) .hero-space{height:96px;min-height:96px}
+main:has(.hero-toggle[aria-expanded="false"]) .arrow{transform:rotate(180deg)}
+main>section{position:relative;background:transparent;backdrop-filter:none}
+main>section.dark{background:rgba(7,11,20,.83);backdrop-filter:blur(3px)}
+footer{position:relative;background:#04070df5}
+.btn,.card,.svc article{transition:transform .25s ease,box-shadow .25s ease}
+@media(hover:hover){.btn:not(:disabled):hover,.card:hover,.svc article:hover{transform:translateY(-3px);box-shadow:0 8px 24px #00e5ff25}}
+.data-flow{stroke-dasharray:24 280;animation:data-flow 2.8s linear infinite}
+@keyframes data-flow{to{stroke-dashoffset:-304}}
+@media(max-width:860px){.hero{padding:85px 0 45px}.hero-space{height:calc(100svh - 58px);min-height:480px}}
+@media(prefers-reduced-motion:reduce){.data-flow{animation:none}.hero-space,.hero-toggle .arrow,.btn,.card,.svc article{transition:none}}
 
-.btn {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  box-shadow: 0 5px 18px #00e5ff1c;
-  transition: transform .25s var(--ease-out), box-shadow .25s ease,
-              background-color .25s ease, border-color .25s ease;
+/* Readable glass panels and restored interactive styling */
+main>section{z-index:1}
+main>section:not(.dark) .w>h2,
+main>section:not(.dark) .w>.lead{background:#f5f8fced;color:#0b1426;padding:12px 20px;width:fit-content;max-width:100%;border-radius:10px}
+main>section:not(.dark) .w>.lead{margin-top:8px}
+#about .about,#faq details,.chips span{background:#f5f8fced;border-radius:10px;padding:18px}
+#faq details{margin-bottom:10px}
+#options .opt{border:0;gap:18px}
+#options .opt>div{background:#0f1b2ded;border:1px solid #ffffff30;border-radius:12px;padding:28px}
+#options .opt p,.dark .lead{color:#dce7f5}
+.card,.card .ico,.svc article,.opt>div,.steps>div,.chips span,.btn,nav a,details,summary,.pro li{transition:transform .28s ease,box-shadow .28s ease,background-color .28s ease,border-color .28s ease,color .28s ease}
+@media(hover:hover){
+.card:hover,.svc article:hover,.opt>div:hover,.steps>div:hover{transform:translateY(-5px);box-shadow:0 12px 30px #00e5ff38;border-color:#00e5ff}
+.card:hover .ico{transform:scale(1.09);opacity:.85}
+.btn:not(:disabled):hover,.chips span:hover{transform:translateY(-3px);box-shadow:0 6px 20px #00e5ff55}
+nav a:hover,.opt a:hover{color:#00e5ff}
+details:hover,.pro li:hover{background:#ffffff}
 }
-.btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(110deg, transparent 20%, #ffffff55 48%, transparent 75%);
-  transform: translateX(-130%);
-  transition: transform .65s var(--ease-out);
-}
-.btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px #00e5ff35;
-}
-.btn:hover::after { transform: translateX(130%); }
-.btn:active { transform: translateY(-1px) scale(.985); }
-.btn.alt:hover {
-  color: var(--ink);
-  background: var(--cy);
-  border-color: var(--cy);
-}
+@media(prefers-reduced-motion:reduce){.card,.card .ico,.svc article,.opt>div,.steps>div,.chips span,.btn,nav a,details,summary,.pro li{transition:none;transform:none!important}}
 
-nav a {
-  position: relative;
-  transition: color .2s ease;
-}
-nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 100%;
-  bottom: -7px;
-  height: 2px;
-  background: var(--cy);
-  transition: right .25s var(--ease-out);
-}
-nav a:hover::after, nav a:focus-visible::after { right: 0; }
-
-.brand { transition: opacity .2s ease, transform .25s var(--ease-out); }
-.brand:hover { opacity: .88; transform: translateY(-1px); }
-.brand svg { transition: transform .45s var(--ease-out); }
-.brand:hover svg { transform: rotate(-9deg); }
-
-.hero .mark {
-  animation: hero-mark-in .85s var(--ease-out) both;
-}
-.hero .sub { animation: hero-rise .75s .12s var(--ease-out) both; }
-.hero h1, .hero p, .hero .row {
-  animation: hero-rise .8s .2s var(--ease-out) both;
-}
-.hero .laptop {
-  transform-origin: 50% 55%;
-  animation: laptop-float 7s ease-in-out 1s infinite;
-}
-@keyframes hero-mark-in {
-  from { opacity: 0; transform: translateY(22px); letter-spacing: .12em; }
-  to { opacity: 1; transform: translateY(0); letter-spacing: .02em; }
-}
-@keyframes hero-rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes laptop-float {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -10px; }
+/* Unified dark glass styling for formerly white surfaces */
+main>section:not(.dark){color:#f4f8ff}
+main>section:not(.dark) .w>h2,
+main>section:not(.dark) .w>.lead{background:none;color:#f4f8ff;padding:0;border-radius:0;text-shadow:0 2px 8px #070b14,0 0 18px #070b14}
+main>section:not(.dark) .w>.lead{color:#dce7f5}
+main>section:not(.dark) .w>h2{width:auto}
+.svc article,#about .about,#faq details,.chips span{
+background:linear-gradient(145deg,rgba(19,34,55,.96),rgba(9,17,30,.92));
+color:#f4f8ff;border:1px solid #a9b8cc35;border-radius:14px;
+box-shadow:0 8px 24px #0003;backdrop-filter:blur(8px)}
+.svc article{border-top:3px solid var(--cy)}
+.svc article:nth-child(even){border-top-color:var(--pu)}
+.svc article p,.svc ul,.verse small,details p{color:#cbd9eb}
+.svc b{color:var(--cy)}
+#about .about{padding:clamp(20px,4vw,40px)}
+.pro li{border-bottom-color:#ffffff24}
+.chips span{padding:8px 18px;border-radius:999px}
+#faq details{padding:18px 22px}
+#faq details[open]{border-color:#00e5ff77}
+@media(hover:hover){
+#faq details:hover,.pro li:hover{background:#1a3049;color:#fff}
+.svc article:hover{background:linear-gradient(145deg,#1b344c,#101c30);border-color:var(--cy)}
 }
 
-.card, .svc article {
-  transition: transform .3s var(--ease-out), box-shadow .3s ease,
-              border-color .3s ease, background-color .3s ease;
-}
-.card {
-  border-color: #ffffff20;
-  box-shadow: 0 8px 24px #00000012;
-}
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(circle at 85% 15%, #00e5ff1c, transparent 48%);
-  transition: opacity .35s ease;
-}
-.card:hover {
-  transform: translateY(-7px);
-  border-color: #00e5ff80;
-  box-shadow: 0 18px 38px #00000035;
-}
-.card:hover::before { opacity: 1; }
-.card .ico {
-  transform: translateY(0) rotate(0) scale(1);
-  transition: transform .45s var(--ease-out), opacity .3s ease;
-}
-.card:hover .ico {
-  transform: translateY(-5px) rotate(-6deg) scale(1.08);
-  opacity: .9;
+/* Stronger contrast for all exposed section headings and introductions */
+main>section:not(.dark) .w>h2,
+main>section:not(.dark) .w>.lead{
+ color:#fff;
+ text-shadow:0 1px 2px #000,0 2px 4px #000,0 0 8px #000,0 0 16px #000,0 0 28px #070b14;
 }
 
-.opt div {
-  transition: transform .28s var(--ease-out);
-}
-.opt div:hover { transform: translateY(-5px); }
-.opt a {
-  display: inline-block;
-  transition: color .2s ease, transform .2s var(--ease-out);
-}
-.opt a:hover { color: #fff; transform: translateX(5px); }
-
-.svc article {
-  box-shadow: 0 5px 18px #0b14260a;
-}
-.svc article:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 34px #0b14261a;
-  border-top-color: var(--pu);
-}
-.svc article:nth-child(even):hover { border-top-color: var(--cy); }
-
-.chips span {
-  transition: color .2s ease, background-color .2s ease,
-              border-color .2s ease, transform .2s var(--ease-out);
-}
-.chips span:hover {
-  color: var(--ink);
-  background: var(--cy);
-  border-color: var(--cy);
-  transform: translateY(-3px);
-}
-
-.steps div { transition: transform .25s var(--ease-out); }
-.steps div:hover { transform: translateY(-4px); }
-.steps div::before { transition: transform .3s var(--ease-out), color .3s ease; }
-.steps div:hover::before { transform: translateX(5px); color: var(--pu); }
-
-.pro li {
-  transition: padding-left .25s var(--ease-out), border-color .25s ease;
-}
-.pro li:hover { padding-left: 10px; border-color: var(--cy); }
-
-summary {
-  transition: color .2s ease;
-}
-summary:hover { color: #087e91; }
-details[open] summary { color: #087e91; }
-details p { animation: answer-in .25s var(--ease-out) both; }
-@keyframes answer-in {
-  from { opacity: 0; transform: translateY(-5px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-input, select, textarea, .pick label {
-  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
-}
-input:hover, select:hover, textarea:hover { border-color: #00e5ff99; }
-input:focus, select:focus, textarea:focus {
-  border-color: var(--cy);
-  box-shadow: 0 0 0 3px #00e5ff20;
-  outline: none;
-}
-.pick label:hover { border-color: var(--cy); background: #00e5ff0c; }
-footer a { transition: color .2s ease; }
-footer a:hover { color: var(--cy); }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-}
-
-
-
-/* Hero panel sizing and collapse/expand control */
-.hero {
-  min-height: calc(100svh - 1in);
-  max-height: 1100px;
-  overflow: hidden;
-  padding-bottom: 88px;
-  transition: min-height .55s cubic-bezier(.2,.75,.25,1),
-              max-height .55s cubic-bezier(.2,.75,.25,1),
-              padding .55s cubic-bezier(.2,.75,.25,1);
-}
-.hero .w {
-  transition: opacity .3s ease, transform .4s cubic-bezier(.2,.75,.25,1);
-}
-.hero .laptop {
-  transition: opacity .3s ease, transform .4s cubic-bezier(.2,.75,.25,1);
-}
-.hero.is-collapsed {
-  min-height: 154px;
-  max-height: 154px;
-  height: 154px;
-  padding-top: 0;
-  padding-bottom: 0;
-}
-.hero.is-collapsed .w,
-.hero.is-collapsed .laptop {
-  opacity: 0;
-  transform: translateY(-14px);
-  pointer-events: none;
-}
-.hero.is-collapsed:before { opacity: .35; }
-.hero-panel-toggle {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  bottom: 18px;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 9px 17px;
-  border: 1px solid #ffffff50;
-  border-radius: 999px;
-  color: #fff;
-  background: #0f1b2ddd;
-  font: 500 14px 'IBM Plex Sans', Arial, sans-serif;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  transition: color .2s ease, background .2s ease, border-color .2s ease,
-              box-shadow .2s ease, bottom .4s ease;
-}
-.hero-panel-toggle:hover {
-  color: var(--ink);
-  background: var(--cy);
-  border-color: var(--cy);
-  box-shadow: 0 8px 24px #00e5ff30;
-}
-.hero-panel-toggle svg {
-  width: 15px;
-  height: 15px;
-  transform: rotate(180deg);
-  transition: transform .4s cubic-bezier(.2,.75,.25,1);
-}
-/* The button travels with the hero edge: up while collapsing, down while expanding. */
-.hero-panel-toggle { transition: color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, bottom .55s cubic-bezier(.2,.75,.25,1); }
-.hero.is-collapsed .hero-panel-toggle { bottom: 14px; }
-.hero.is-collapsed .hero-panel-toggle svg { transform: rotate(0deg); }
-
-@media(max-width:860px) {
-  .hero { min-height: calc(100svh - 1in); max-height: 1100px; padding-bottom: 82px; }
-  .hero.is-collapsed { min-height: 154px; height: 154px; }
-  .hero-panel-toggle { bottom: 14px; }
-}
-@media(prefers-reduced-motion:reduce) {
-  .hero, .hero .w, .hero .laptop, .hero-panel-toggle, .hero-panel-toggle svg {
-    transition: none !important;
-  }
-}
-
-
-/* Continuous data-flow animation inside the laptop chart */
-.laptop .data-flow {
-  filter: drop-shadow(0 0 5px #b8ffffaa);
-  animation: chart-data-flow 1.65s linear infinite;
-}
-.laptop .data-packet {
-  filter: drop-shadow(0 0 5px #00e5ff);
-}
-.laptop .packet-two { filter: drop-shadow(0 0 6px #ffffff); }
-@keyframes chart-data-flow {
-  to { stroke-dashoffset: -110; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .laptop .data-flow { animation: none; }
-  .laptop .data-packet { display: none; }
-}
-
-
-/* Fixed Sentekton backdrop with translucent scrolling section layers */
-html { background: transparent; }
-body {
-  background: transparent !important;
-  isolation: isolate;
-  position: relative;
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(#00e5ff0b 1px, transparent 1px),
-    linear-gradient(90deg, #00e5ff0b 1px, transparent 1px),
-    radial-gradient(65% 58% at 78% 24%, #14264a 0, transparent 72%),
-    #070B14;
-  background-size: 48px 48px, 48px 48px, auto, auto;
-}
-/* The hero content scrolls normally; its backdrop is supplied by the fixed layer. */
-.hero {
-  background: transparent !important;
-}
-.hero:before { display: none; }
-
-/* Light and dark panels move over the fixed backdrop with a subtle glass effect. */
-section {
-  position: relative;
-  z-index: 1;
-  background: rgba(238, 242, 247, .90);
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
-}
-section.dark {
-  background: rgba(7, 11, 20, .88);
-  -webkit-backdrop-filter: blur(7px);
-  backdrop-filter: blur(7px);
-}
-footer {
-  position: relative;
-  z-index: 1;
-  background: rgba(4, 7, 13, .92);
-  -webkit-backdrop-filter: blur(7px);
-  backdrop-filter: blur(7px);
-}
-/* Keep cards and form surfaces readable above the translucent panels. */
-.card { background: rgba(15, 27, 45, .94); }
-.svc article { background: rgba(255, 255, 255, .94); }
-
-@media (prefers-reduced-transparency: reduce) {
-  section { background: #EEF2F7; }
-  section.dark, footer { background: #070B14; }
-}
-
+/* Smooth FAQ disclosure */
+#faq details > summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+#faq details > summary::-webkit-details-marker { display:none; }
+#faq details > summary::after { content:""; width:9px; height:9px; flex:none; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); transition:transform .45s ease; }
+#faq details[open]:not(.faq-closing) > summary::after { transform:rotate(225deg); }
+#faq .faq-answer { overflow:hidden; display:flow-root; }
+@media(prefers-reduced-motion:reduce){#faq details > summary::after{transition:none}}
 </style>
 </head>
 <body>
@@ -441,27 +177,18 @@ footer {
 <a class="btn" href="#contact">Book now</a></div></header>
 
 <main id="home">
-<div class="hero" id="homeHero"><svg class="laptop" viewBox="0 0 520 360" aria-hidden="true"><rect x="110" y="40" width="300" height="190" rx="14" fill="#0B1426" stroke="#fff" stroke-width="8"/><path d="M60 250h400l24 34H36Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="150,190 200,140 240,170 300,100 370,100" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-<path class="data-flow" d="M150 190 L200 140 L240 170 L300 100 L370 100" fill="none" stroke="#D9FFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="15 95"/>
-<circle class="data-packet" r="5" fill="#FFFFFF">
-  <animateMotion dur="3.8s" repeatCount="indefinite" rotate="auto">
-    <mpath href="#chartDataPath"/>
-  </animateMotion>
-</circle>
-<circle class="data-packet packet-two" r="3.5" fill="#00E5FF">
-  <animateMotion dur="3.8s" begin="-1.9s" repeatCount="indefinite" rotate="auto">
-    <mpath href="#chartDataPath"/>
-  </animateMotion>
-</circle>
-<path id="chartDataPath" d="M150 190 L200 140 L240 170 L300 100 L370 100" fill="none" stroke="none"/><path d="M60 300A230 230 0 1 1 460 300" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="880 1100" transform="translate(0 -10)"/></svg>
+<div class="hero"><svg class="laptop" viewBox="0 0 520 360" aria-hidden="true"><rect x="110" y="40" width="300" height="190" rx="14" fill="#0B1426" stroke="#fff" stroke-width="8"/><path d="M60 250h400l24 34H36Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="150,190 200,140 240,170 300,100 370,100" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline class="data-flow" points="150,190 200,140 240,170 300,100 370,100" pathLength="304" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<path d="M60 300A230 230 0 1 1 460 300" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="880 1100" transform="translate(0 -10)"/></svg>
 <div class="w">
 <div class="mark" aria-label="Sentekton">SENT<svg viewBox="0 0 240 240" aria-hidden="true"><path d="M49 191A100 100 0 1 1 191 191" fill="none" stroke="url(#g)" stroke-width="30" stroke-linecap="round" stroke-dasharray="377 471"/><path d="M120 128 160 78" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="120" cy="128" r="14" fill="#fff"/></svg>KT<span style="margin-left:-.02em">ON</span></div>
 <div class="sub">PC CARE</div>
 <h1>Your PC, running right again.</h1>
 <p>Windows installs, virus removal, data backup and repairs for homes and small offices in Sara, Concepcion and San Dionisio, Iloilo.</p>
 <div class="row"><a class="btn" href="#services">See what we fix</a><a class="btn alt" href="#contact">Get a quote</a></div>
-</div><button class="hero-panel-toggle" id="heroPanelToggle" type="button" aria-controls="homeHero" aria-expanded="true"><span class="hero-toggle-label">Collapse hero</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+</div></div>
 
+<div class="hero-space" id="hero-space" aria-hidden="true"></div>
+<div class="hero-control"><button type="button" class="hero-toggle" aria-expanded="true" aria-controls="hero-space"><span class="arrow" aria-hidden="true">↑</span> <span class="toggle-label">Collapse hero</span></button></div>
 <section id="services"><div class="w">
 <h2>What we fix.</h2>
 <p class="lead">Slow, infected, or won't start? These are the jobs we handle most.</p>
@@ -514,14 +241,14 @@ footer {
 
 <section id="faq" style="padding-top:0"><div class="w">
 <h2>Frequently asked questions.</h2><div style="max-width:820px;margin-top:26px">
-<details><summary>What services do you offer?</summary><p>Windows and Office installation, drivers, virus and malware removal, software troubleshooting, data backup and recovery, hardware checks, and cleanup and tune-ups for laptops and desktops.</p></details>
-<details><summary>Which Windows versions can you install?</summary><p>Windows 7, 8.1, 10 and 11. Windows 7 and 8.1 no longer get security updates, so we recommend 10 or 11 wherever your hardware supports it.</p></details>
-<details><summary>Is the license included?</summary><p>No. Windows and Office licenses are not included. Many laptops carry a Windows key in the BIOS that activates on its own, and we can guide you to a genuine license if you need one.</p></details>
-<details><summary>Are my files safe?</summary><p>We back up your important files before touching anything, and we confirm with you what to keep.</p></details>
-<details><summary>Can you recover deleted files?</summary><p>Often, but not always. Results depend on the drive's condition, so recovery is done case to case with no guarantee. Stop using the drive as soon as you notice files are missing.</p></details>
-<details><summary>Do you do home service?</summary><p>Yes, with an extra charge for the visit. Drop-off is also available: you can bring or send your PC or laptop to us.</p></details>
-<details><summary>Which areas do you serve?</summary><p>Sara, Concepcion and San Dionisio, Iloilo. Message us if you are nearby and we will see what we can do.</p></details>
-<details><summary>Do you have a physical shop?</summary><p>No. We work from home, so message us first and we will arrange a drop-off or a visit.</p></details>
+<details><summary>What services do you offer?</summary><div class="faq-answer"><p>Windows and Office installation, drivers, virus and malware removal, software troubleshooting, data backup and recovery, hardware checks, and cleanup and tune-ups for laptops and desktops.</p></div></details>
+<details><summary>Which Windows versions can you install?</summary><div class="faq-answer"><p>Windows 7, 8.1, 10 and 11. Windows 7 and 8.1 no longer get security updates, so we recommend 10 or 11 wherever your hardware supports it.</p></div></details>
+<details><summary>Is the license included?</summary><div class="faq-answer"><p>No. Windows and Office licenses are not included. Many laptops carry a Windows key in the BIOS that activates on its own, and we can guide you to a genuine license if you need one.</p></div></details>
+<details><summary>Are my files safe?</summary><div class="faq-answer"><p>We back up your important files before touching anything, and we confirm with you what to keep.</p></div></details>
+<details><summary>Can you recover deleted files?</summary><div class="faq-answer"><p>Often, but not always. Results depend on the drive's condition, so recovery is done case to case with no guarantee. Stop using the drive as soon as you notice files are missing.</p></div></details>
+<details><summary>Do you do home service?</summary><div class="faq-answer"><p>Yes, with an extra charge for the visit. Drop-off is also available: you can bring or send your PC or laptop to us.</p></div></details>
+<details><summary>Which areas do you serve?</summary><div class="faq-answer"><p>Sara, Concepcion and San Dionisio, Iloilo. Message us if you are nearby and we will see what we can do.</p></div></details>
+<details><summary>Do you have a physical shop?</summary><div class="faq-answer"><p>No. We work from home, so message us first and we will arrange a drop-off or a visit.</p></div></details>
 </div></div></section>
 
 <section id="contact" class="dark"><div class="w ct">
@@ -580,36 +307,44 @@ b.disabled=true;say("Sending... this can take up to 20 seconds. Please keep this
 const info={to_email:ct.value.trim(),name:$("nm").value.trim()||"there",ticket:T,service:$("svc").value,device:$("dev").value.trim()||"-"};try{await post(m);let em="A confirmation email is on its way, so please check your inbox and spam folder.";try{await reply(info)}catch(e){em="(Confirmation email could not be sent: "+(e.message||"network problem")+")"}clr();say("Sent. Your ticket number is "+T+". "+em+" We will reply soon.")}
 catch(x){b.disabled=false;sync();if(x&&x.name==="TimeoutError")say("Your request may have been sent, but the form service did not confirm. If you do not hear from us, please text or call 0961-723-2886.");else say("Could not send ("+(x&&x.message?x.message:"network problem")+"). Please try again or use Viber.",1)}});
 </script>
+<script>
+(()=>{const b=document.querySelector('.hero-toggle');b.addEventListener('click',()=>{const expanded=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!expanded));b.querySelector('.toggle-label').textContent=expanded?'Expand hero':'Collapse hero';});})();
+</script>
 
 <script>
 (() => {
-  const illustration = document.getElementById("heroLaptop");
-  const toggle = document.getElementById("heroVisualToggle");
-  if (!illustration || !toggle) return;
-
-  toggle.addEventListener("click", () => {
-    const hidden = illustration.classList.toggle("is-hidden");
-    toggle.textContent = hidden ? "Show illustration" : "Hide illustration";
-    toggle.setAttribute("aria-pressed", String(hidden));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('#faq details').forEach(detail => {
+    const summary = detail.querySelector('summary');
+    const answer = detail.querySelector('.faq-answer');
+    let animation = null;
+    let target = detail.open;
+    summary.addEventListener('click', event => {
+      if (reduced.matches || !answer.animate) return;
+      event.preventDefault();
+      const start = detail.open ? answer.getBoundingClientRect().height : 0;
+      const opacity = detail.open ? Number(getComputedStyle(answer).opacity) : 0;
+      if (animation) animation.cancel();
+      target = !target;
+      detail.open = true;
+      detail.classList.toggle('faq-closing', !target);
+      const end = target ? answer.getBoundingClientRect().height : 0;
+      const current = answer.animate(
+        [{height:start+'px',opacity},{height:end+'px',opacity:target?1:0}],
+        {duration:450,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'}
+      );
+      animation = current;
+      current.onfinish = () => {
+        if (animation !== current) return;
+        detail.open = target;
+        detail.classList.remove('faq-closing');
+        current.cancel();
+        animation = null;
+      };
+    });
+    detail.addEventListener('toggle', () => { if (!animation) target = detail.open; });
   });
 })();
 </script>
-
-
-<script>
-(function () {
-  const hero = document.getElementById("homeHero");
-  const button = document.getElementById("heroPanelToggle");
-  if (!hero || !button) return;
-
-  const label = button.querySelector(".hero-toggle-label");
-  button.addEventListener("click", function () {
-    const collapsed = hero.classList.toggle("is-collapsed");
-    button.setAttribute("aria-expanded", String(!collapsed));
-    label.textContent = collapsed ? "Expand hero" : "Collapse hero";
-  });
-})();
-</script>
-
 </body>
 </html>
