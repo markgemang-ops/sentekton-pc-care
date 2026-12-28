@@ -192,7 +192,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <script>
 // Edit these lines for your page:
 const PHONE="639617232886";
-const WEB3KEY="f93f5463-ecbd-447c-9cf1-f12d4aa09d43"; // Web3Forms key, sends requests to mark.gemang@gmail.com
+const WEB3KEY="f93f5463-ecbd-447c-9cf1-f12d4aa09d43"; // Web3Forms key: requests are emailed to the address it was created with
 const f=document.getElementById("q"),note=document.getElementById("note"),$=id=>f.querySelector("#"+id);
 const ct=$("ct"),bm=$("bMail"),bv=$("bViber");
 const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,MOBILE=/^(\+?63|0)9\d{9}$/,clean=v=>v.replace(/[\s\-().]/g,"");
@@ -205,7 +205,7 @@ if(/FBAN|FBAV|Instagram|Messenger/i.test(navigator.userAgent))f.insertAdjacentHT
 let T="";
 const tk=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0"),r=Array.from(crypto.getRandomValues(new Uint8Array(4)),x=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x%32]).join("");return"SPC-"+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+"-"+r};
 const EJ={s:"service_fzwa5l7",t:"template_wgxs72r",k:"CEvWw2AkMM7K6YRFo"}; // EmailJS auto-reply
-const reply=i=>fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(20000),body:JSON.stringify({service_id:EJ.s,template_id:EJ.t,user_id:EJ.k,template_params:i})}).then(r=>{if(!r.ok)throw 0});
+const reply=i=>fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(20000),body:JSON.stringify({service_id:EJ.s,template_id:EJ.t,user_id:EJ.k,template_params:i})}).then(async r=>{if(!r.ok)throw new Error(await r.text())});
 const clr=()=>{f.reset();bm.disabled=bv.disabled=true};
 function msg(){const v=id=>$(id).value.trim()||"-";return["Hi Sentekton PC Care, I would like a quote.","Ticket: "+T,"Option: "+f.how.value,"Service: "+v("svc"),"Device: "+v("dev"),"Problem: "+v("pb"),"Name: "+v("nm"),"Area: "+v("ar"),"Contact: "+ct.value.trim()].join("\n")}
 function check(k){const v=ct.value.trim();
@@ -218,12 +218,12 @@ document.addEventListener("visibilitychange",mark);addEventListener("blur",()=>o
 if(navigator.clipboard)navigator.clipboard.writeText(m).catch(()=>{});
 location.href="viber://chat?number=%2B"+PHONE;say("Your ticket number is "+T+". Opening Viber: paste the copied message and press send.");
 setTimeout(()=>{document.removeEventListener("visibilitychange",mark);if(opened){setTimeout(clr,4000);return}if(/Android|iPhone|iPad/i.test(navigator.userAgent)){say("Viber did not open, so a text message is opening instead.");location.href="sms:+"+PHONE+"?&body="+encodeURIComponent(m)}else say("If Viber did not open, your message is copied. Please text or call 0961-723-2886.");setTimeout(clr,6000)},2200)}
-const post=m=>{const w=!!WEB3KEY,em=kind()==="mail"?{email:ct.value.trim()}:{},nm=$("nm").value||"Website visitor",sj="New repair request "+T;
-return fetch(w?"https://api.web3forms.com/submit":"https://formsubmit.co/ajax/mark.gemang@gmail.com",{method:"POST",keepalive:true,signal:AbortSignal.timeout(20000),headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(w?{access_key:WEB3KEY,subject:sj,name:nm,message:m,...em}:{_subject:sj,_captcha:"false",name:nm,message:m,...em})}).then(r=>r.json()).then(r=>{if(r.success!==true&&r.success!=="true")throw new Error(r.message||"The form service did not accept it")})};
+const post=m=>{const em=kind()==="mail"?{email:ct.value.trim()}:{},nm=$("nm").value||"Website visitor",sj="New repair request "+T;
+return fetch("https://api.web3forms.com/submit",{method:"POST",keepalive:true,signal:AbortSignal.timeout(20000),headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:WEB3KEY,subject:sj,name:nm,message:m,...em})}).then(r=>r.json()).then(r=>{if(r.success!==true&&r.success!=="true")throw new Error(r.message||"The form service did not accept it")})};
 f.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const k=b.dataset.s;if(!check(k))return;T=tk();const m=msg();
 if(k==="phone"){post(m).catch(()=>{});return viber(m)}
 b.disabled=true;say("Sending... this can take up to 20 seconds. Please keep this page open.");
-const info={to_email:ct.value.trim(),name:$("nm").value.trim()||"there",ticket:T,service:$("svc").value,device:$("dev").value.trim()||"-"};try{await post(m);reply(info).catch(()=>{});clr();say("Sent. Your ticket number is "+T+". A confirmation email is on its way, so please check your inbox and spam folder. We will reply soon.")}
+const info={to_email:ct.value.trim(),name:$("nm").value.trim()||"there",ticket:T,service:$("svc").value,device:$("dev").value.trim()||"-"};try{await post(m);let em="A confirmation email is on its way, so please check your inbox and spam folder.";try{await reply(info)}catch(e){em="(Confirmation email could not be sent: "+(e.message||"network problem")+")"}clr();say("Sent. Your ticket number is "+T+". "+em+" We will reply soon.")}
 catch(x){b.disabled=false;sync();if(x&&x.name==="TimeoutError")say("Your request may have been sent, but the form service did not confirm. If you do not hear from us, please text or call 0961-723-2886.");else say("Could not send ("+(x&&x.message?x.message:"network problem")+"). Please try again or use Viber.",1)}});
 </script>
 </body>
