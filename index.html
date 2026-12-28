@@ -193,9 +193,21 @@ main>section:not(.dark) .n{color:#B71C1C}.n a{color:inherit}
 .perk ul{margin:0 0 0 18px;color:var(--mute)}.perk li{margin:7px 0}
 .perk p{color:var(--mute)}.yrs{font:700 36px 'Space Grotesk';color:var(--pu)!important;margin-bottom:6px}
 .perk.wide{grid-column:1/-1}.perk.wide ul{columns:2;column-gap:40px}
+.big,.perk{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,background-color .3s ease}
+.perk h3,.perk p,.perk li,.big .tag,.big p{transition:color .25s ease,transform .25s ease}
+.perk li::marker{color:var(--cy)}
+@media(hover:hover){
+.big:hover{transform:translateY(-6px) scale(1.015);animation:none;box-shadow:0 0 0 6px #00e5ff30,0 16px 60px #00e5ff55}
+.big:hover .tag{transform:translateX(4px)}
+.perk:hover{transform:translateY(-5px);border-color:var(--cy);background:#14264ae6;box-shadow:0 14px 36px #00e5ff30}
+.perk:nth-of-type(3):hover{border-color:var(--pu);box-shadow:0 14px 36px #b26bff40}
+.perk:hover h3{color:var(--cy)}
+.perk li:hover,.perk p:hover{color:#fff;transform:translateX(8px)}
+.perk li:hover::marker{color:var(--pu)}
+}
 @keyframes glow{50%{box-shadow:0 0 0 6px #00e5ff26,0 0 56px #00e5ff55}}
 @media(max-width:860px){.og{grid-template-columns:1fr}.big{grid-row:auto;padding:28px}.perk.wide ul{columns:1}}
-@media(prefers-reduced-motion:reduce){.big{animation:none}}
+@media(prefers-reduced-motion:reduce){.big{animation:none}.big,.perk,.perk h3,.perk p,.perk li,.big .tag{transition:none}.big:hover,.perk:hover,.perk li:hover,.perk p:hover,.big:hover .tag{transform:none}}
 </style>
 </head>
 <body>
