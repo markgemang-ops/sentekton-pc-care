@@ -204,7 +204,7 @@ f.addEventListener("input",e=>{e.target.removeAttribute("aria-invalid");if(e.tar
 if(/FBAN|FBAV|Instagram|Messenger/i.test(navigator.userAgent))f.insertAdjacentHTML("afterbegin","<p class=\"f\" style=\"color:#FFD27A\">You are in the Facebook app browser. If Viber does not open, tap the menu and choose Open in browser.</p>");
 let T="";
 const tk=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0"),r=Array.from(crypto.getRandomValues(new Uint8Array(4)),x=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x%32]).join("");return"SPC-"+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+"-"+r};
-const EJ={s:"service_fzwa5l7",t:"template_wgxs72r",k:"CEvWw2AkMM7K6YRFo"}; // EmailJS auto-reply
+const EJ={s:"service_fzwa5l7",t:"template_wgxs72r",k:"Ijl4VQyQnq2RvdLCu"}; // EmailJS auto-reply
 const reply=i=>fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(20000),body:JSON.stringify({service_id:EJ.s,template_id:EJ.t,user_id:EJ.k,template_params:i})}).then(async r=>{if(!r.ok)throw new Error(await r.text())});
 const clr=()=>{f.reset();bm.disabled=bv.disabled=true};
 function msg(){const v=id=>$(id).value.trim()||"-";return["Hi Sentekton PC Care, I would like a quote.","Ticket: "+T,"Option: "+f.how.value,"Service: "+v("svc"),"Device: "+v("dev"),"Problem: "+v("pb"),"Name: "+v("nm"),"Area: "+v("ar"),"Contact: "+ct.value.trim()].join("\n")}
