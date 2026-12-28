@@ -336,6 +336,41 @@ main section.dark .lead:hover{color:#fff;text-shadow:0 0 12px #00e5ffcc,0 0 28px
 #q #spc-copy-code{font-size:14px;padding:10px 14px}
 @media(max-width:600px){#q .spc-referral-grid{grid-template-columns:1fr}}
 </style>
+<style id="sentekton-blue-lightning-style">
+/* Independent front/rear layers: real letters naturally conceal the rear lightning. */
+.hero .mark{position:relative;isolation:isolate}
+.hero .mark>.mark-letter{z-index:1}
+.hero .mark>.mark-letter:hover{z-index:2}
+.hero .mark>.mark-lightning{position:absolute;display:block;pointer-events:none;user-select:none}
+.hero .mark>.mark-lightning-back{z-index:0}
+.hero .mark>.mark-lightning-front{z-index:3}
+@media(prefers-reduced-motion:reduce){.hero .mark>.mark-lightning{display:none}}
+/* Synchronized afterglow: each letter cools from red to its normal color. */
+.hero .mark>.mark-letter.lightning-heated>span{
+  animation:sentekton-letter-heat 2.4s cubic-bezier(.22,.65,.36,1);
+}
+@keyframes sentekton-letter-heat{
+  0%,12%{color:#ff263c;text-shadow:0 0 .08em #ff254b,0 0 .20em #ff263c99}
+  42%{color:#ff6876;text-shadow:0 0 .07em #ff314955}
+  76%{color:#ffc5ca;text-shadow:0 0 .03em #ff314922}
+  100%{color:#fff;text-shadow:none}
+}
+/* The speedometer is the first O: keep its original gradient beneath a red overlay. */
+.hero .mark-symbol .gauge-heat-arc{opacity:0}
+.hero .mark-symbol.lightning-heated>svg{animation:sentekton-letter-heat 2.4s cubic-bezier(.22,.65,.36,1)}
+.hero .mark-symbol.lightning-heated .gauge-heat-arc{animation:sentekton-gauge-heat 2.4s cubic-bezier(.22,.65,.36,1)}
+@keyframes sentekton-gauge-heat{
+  0%,12%{opacity:1;filter:drop-shadow(0 0 5px #ff263c)}
+  42%{opacity:.74;filter:drop-shadow(0 0 2px #ff263c77)}
+  76%{opacity:.26;filter:none}
+  100%{opacity:0;filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero .mark>.mark-letter.lightning-heated>span,
+  .hero .mark-symbol.lightning-heated>svg,
+  .hero .mark-symbol.lightning-heated .gauge-heat-arc{animation:none!important}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#B26BFF"/></linearGradient>
@@ -353,7 +388,7 @@ main section.dark .lead:hover{color:#fff;text-shadow:0 0 12px #00e5ffcc,0 0 28px
 <div class="hero"><div class="ambient-spotlight" aria-hidden="true"></div><canvas class="virus-animation" aria-hidden="true"></canvas><svg class="laptop" viewBox="0 0 520 360" aria-hidden="true"><rect x="110" y="40" width="300" height="190" rx="14" fill="#0B1426" stroke="#fff" stroke-width="8"/><path d="M60 250h400l24 34H36Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="150,190 200,140 240,170 300,100 370,100" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline class="data-flow" points="150,190 200,140 240,170 300,100 370,100" pathLength="304" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
 <path d="M60 300A230 230 0 1 1 460 300" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="880 1100" transform="translate(0 -10)"/></svg>
 <div class="w">
-<div class="mark" aria-label="Sentekton"><span class="mark-letter" aria-hidden="true"><span>S</span></span><span class="mark-letter" aria-hidden="true"><span>E</span></span><span class="mark-letter" aria-hidden="true"><span>N</span></span><span class="mark-letter" aria-hidden="true"><span>T</span></span><span class="mark-letter mark-symbol" aria-hidden="true"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M49 191A100 100 0 1 1 191 191" fill="none" stroke="url(#g)" stroke-width="30" stroke-linecap="round" stroke-dasharray="377 471"/><path class="gauge-needle" d="M120 128 160 78" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="120" cy="128" r="14" fill="#fff"/></svg></span><span class="mark-letter" aria-hidden="true"><span>K</span></span><span class="mark-letter" aria-hidden="true"><span>T</span></span><span class="mark-letter" style="margin-left:-.02em" aria-hidden="true"><span>O</span></span><span class="mark-letter" aria-hidden="true"><span>N</span></span></div>
+<div class="mark" aria-label="Sentekton"><span class="mark-letter" aria-hidden="true"><span>S</span></span><span class="mark-letter" aria-hidden="true"><span>E</span></span><span class="mark-letter" aria-hidden="true"><span>N</span></span><span class="mark-letter" aria-hidden="true"><span>T</span></span><span class="mark-letter mark-symbol" aria-hidden="true"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M49 191A100 100 0 1 1 191 191" fill="none" stroke="url(#g)" stroke-width="30" stroke-linecap="round" stroke-dasharray="377 471"/><path class="gauge-heat-arc" d="M49 191A100 100 0 1 1 191 191" fill="none" stroke="#ff263c" opacity="0" stroke-width="30" stroke-linecap="round" stroke-dasharray="377 471"/><path class="gauge-needle" d="M120 128 160 78" stroke="currentColor" stroke-width="14" stroke-linecap="round"/><circle cx="120" cy="128" r="14" fill="currentColor"/></svg></span><span class="mark-letter" aria-hidden="true"><span>K</span></span><span class="mark-letter" aria-hidden="true"><span>T</span></span><span class="mark-letter" style="margin-left:-.02em" aria-hidden="true"><span>O</span></span><span class="mark-letter" aria-hidden="true"><span>N</span></span><canvas class="mark-lightning mark-lightning-back" aria-hidden="true"></canvas><canvas class="mark-lightning mark-lightning-front" aria-hidden="true"></canvas></div>
 <div class="sub"><span class="hero-word"><span>PC</span></span> <span class="hero-word"><span>CARE</span></span></div>
 <h1><span class="hero-word"><span>Your</span></span> <span class="hero-word"><span>PC,</span></span> <span class="hero-word"><span>running</span></span> <span class="hero-word"><span>right</span></span> <span class="hero-word"><span>again.</span></span></h1>
 <p><span class="hero-word"><span>Windows</span></span> <span class="hero-word"><span>installs,</span></span> <span class="hero-word"><span>virus</span></span> <span class="hero-word"><span>removal,</span></span> <span class="hero-word"><span>data</span></span> <span class="hero-word"><span>backup</span></span> <span class="hero-word"><span>and</span></span> <span class="hero-word"><span>repairs</span></span> <span class="hero-word"><span>for</span></span> <span class="hero-word"><span>homes</span></span> <span class="hero-word"><span>and</span></span> <span class="hero-word"><span>small</span></span> <span class="hero-word"><span>offices</span></span> <span class="hero-word"><span>in</span></span> <span class="hero-word"><span>Sara,</span></span> <span class="hero-word"><span>Concepcion</span></span> <span class="hero-word"><span>and</span></span> <span class="hero-word"><span>San</span></span> <span class="hero-word"><span>Dionisio,</span></span> <span class="hero-word"><span>Iloilo.</span></span></p>
@@ -832,6 +867,161 @@ catch(x){if(ref)showClaim(ticket,"Delivery has not been confirmed. Keep this cod
   document.addEventListener('visibilitychange',check);
   reduced.addEventListener('change',check);
   new MutationObserver(check).observe(toggle,{attributes:true,attributeFilter:['aria-expanded']});
+  if(document.fonts)document.fonts.ready.then(resize);
+  check();
+})();
+</script>
+<script id="sentekton-blue-lightning-script">
+(() => {
+  'use strict';
+  const mark=document.querySelector('.hero .mark'), hero=document.querySelector('.hero');
+  if(!mark||!hero)return;
+  const back=mark.querySelector('.mark-lightning-back'),front=mark.querySelector('.mark-lightning-front');
+  const letters=Array.from(mark.querySelectorAll('.mark-letter'));
+  const spacer=document.querySelector('.hero-space'),toggle=document.querySelector('.hero-toggle'),header=document.querySelector('header');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  if(!back||!front||!letters.length||!spacer||!toggle)return;
+  const rear=back.getContext('2d'),face=front.getContext('2d');
+  if(!rear||!face)return;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const WAIT=10000, FIRST_WAIT=1200, DURATION=4600;
+  let points=[],heatStops=[],nextHeat=0,total=0,w=0,h=0,unit=1,pad=0,frame=0,timer=0,start=0,lastPaint=0,playing=false;
+  function resetHeat(){nextHeat=0;letters.forEach(el=>el.classList.remove('lightning-heated'))}
+  function clear(){rear.clearRect(0,0,w,h);face.clearRect(0,0,w,h)}
+  function measure(){
+    const rect=mark.getBoundingClientRect(),boxes=letters.map(el=>el.getBoundingClientRect());
+    if(!rect.height||boxes.some(b=>!b.width))return false;
+    unit=clamp(rect.height/120,.48,1.4);
+    pad=Math.ceil(Math.max(12,rect.height*.29));
+    w=Math.ceil(Math.max(rect.width,boxes[boxes.length-1].right-rect.left)+2*pad);
+    h=Math.ceil(rect.height+2*pad);
+    const ratio=Math.min(window.devicePixelRatio||1,2);
+    for(const [canvas,ctx] of [[back,rear],[front,face]]){
+      canvas.style.left=-pad+'px';canvas.style.top=-pad+'px';
+      canvas.style.width=w+'px';canvas.style.height=h+'px';
+      canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+      ctx.setTransform(ratio,0,0,ratio,0,0);
+    }
+    const path=[],triggers=[];
+    function point(x,y,depth){
+      const prev=path[path.length-1];
+      const dist=prev?prev.d+Math.hypot(x-prev.x,y-prev.y):0;
+      path.push({x,y,depth,d:dist});
+    }
+    // Open, serpentine path: emerge at one edge, sweep across the letter face,
+    // dip behind the next edge, then emerge on the opposite side of the next letter.
+    // All distances are based on the real responsive letter boxes.
+    function curve(x1,y1,x2,y2,x3,y3,depth){
+      const a=path[path.length-1];
+      const n=Math.max(5,Math.ceil((Math.hypot(x1-a.x,y1-a.y)+Math.hypot(x2-x1,y2-y1)+Math.hypot(x3-x2,y3-y2))/Math.max(3,unit*5)));
+      for(let j=1;j<=n;j++){
+        const u=j/n,v=1-u;
+        point(v*v*v*a.x+3*v*v*u*x1+3*v*u*u*x2+u*u*u*x3,
+              v*v*v*a.y+3*v*v*u*y1+3*v*u*u*y2+u*u*u*y3,depth);
+      }
+    }
+    const H=rect.height;
+    const X=box=>box.left-rect.left+pad;
+    const Y=f=>pad+H*f;
+    point(X(boxes[0])-H*.12,Y(.48),0);
+    boxes.forEach((box,i)=>{
+      const x=X(box),B=box.width;
+      const next=boxes[i+1], exit=next?(x+B+X(next))/2:x+B+H*.09;
+      const upper=i%2===0;
+      const top=upper?.045:.94, bottom=upper?.94:.045;
+      const drift=[.12,.22,.10,.25,.15,.18,.24,.12,.20][i%9];
+      const emerge=x+B*drift, dip=x+B*(.74+(i%3)*.045);
+      // Rear lead-in is partly hidden by the glyph and visible in the gaps.
+      curve(x-B*.13,Y(upper?.39:.61),x-B*.03,Y(top),emerge,Y(top),0);
+      // A broad, irregular diagonal crosses the face of each letter without looping.
+      curve(x+B*.67,Y(upper?.09:.88),x+B*.19,Y(upper?.78:.22),dip,Y(bottom),1);
+      triggers.push(path[path.length-1].d);
+      // The bolt turns around the edge and slips behind the next glyph.
+      curve(x+B*1.08,Y(bottom),exit+B*.02,Y(upper?.72:.28),exit,Y(.5),0);
+    });
+    const last=boxes[boxes.length-1];
+    curve(X(last)+last.width+H*.14,Y(.48),X(last)+last.width+H*.18,Y(.33),X(last)+last.width+H*.23,Y(.38),1);
+    points=path;heatStops=triggers;total=path[path.length-1].d;
+    return total>0;
+  }
+  function active(){
+    const r=mark.getBoundingClientRect(),top=header?.getBoundingClientRect().bottom||0;
+    return !document.hidden&&!reduced.matches&&toggle.getAttribute('aria-expanded')!=='false'&&r.bottom>top+12&&r.top<window.innerHeight&&spacer.getBoundingClientRect().bottom>Math.max(top+24,r.bottom-8);
+  }
+  function stop(){if(timer)clearTimeout(timer);timer=0;if(frame)cancelAnimationFrame(frame);frame=0;playing=false;clear();resetHeat()}
+  function schedule(delay){if(timer||playing||!active())return;timer=setTimeout(()=>{timer=0;if(active())begin()},delay)}
+  // Time-coherent, fine-scale jaggedness rather than full-screen flashes.
+  function jagged(p,i,time){
+    const envelope=Math.sin(i*1.89+time*9);
+    return {x:p.x+unit*(Math.sin(i*2.37+time*13)*2.3+envelope*.9),
+      y:p.y+unit*(Math.sin(i*3.73-time*10)*3.2+Math.sin(i*.91+time*6)*1.4)};
+  }
+  function draw(t){
+    clear();
+    const progress=clamp(t/DURATION,0,1);
+    const trail=Math.max(total*.20,unit*72);
+    const head=-trail*.06+(total+trail*1.1)*progress;
+    // Trigger each letter only after the moving head has crossed its face.
+    while(nextHeat<heatStops.length&&head>=heatStops[nextHeat]){
+      letters[nextHeat++].classList.add('lightning-heated');
+    }
+    const time=t/1000;
+    const faded=clamp(progress*18,0,1)*clamp((1-progress)*15,0,1);
+    if(!faded)return;
+    // Six short intensity bands give the moving bolt a fading tail.
+    for(let band=0;band<6;band++){
+      for(let side=0;side<2;side++){
+        const ctx=side?face:rear;
+        ctx.beginPath();
+        let count=0;
+        for(let i=1;i<points.length;i++){
+          const a=points[i-1],b=points[i];
+          const mid=(a.d+b.d)*.5,age=(head-mid)/trail;
+          if(age<0||age>=1||Math.floor(age*6)!==band||b.depth!==side)continue;
+          const p=jagged(a,i-1,time),q=jagged(b,i,time);
+          ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);count++;
+        }
+        if(!count)continue;
+        const intensity=(1-band/6)*faded*(side?1:.76);
+        ctx.lineCap='round';ctx.lineJoin='round';
+        ctx.globalAlpha=intensity*.72;ctx.shadowColor='#0059ff';ctx.shadowBlur=12*unit;
+        ctx.strokeStyle='#126fff';ctx.lineWidth=5.4*unit;ctx.stroke();
+        ctx.globalAlpha=intensity;ctx.shadowBlur=5*unit;ctx.strokeStyle='#299cff';ctx.lineWidth=2.35*unit;ctx.stroke();
+        ctx.shadowBlur=0;ctx.strokeStyle='#dff8ff';ctx.lineWidth=1.05*unit;ctx.stroke();
+        ctx.globalAlpha=1;
+      }
+    }
+    // Small forked tendrils near the live tip follow the same front/rear layer.
+    for(let i=4;i<points.length-2;i+=11){
+      const p=points[i],age=(head-p.d)/trail;
+      if(age<.04||age>.40)continue;
+      const ctx=p.depth?face:rear,a=jagged(p,i,time),b=jagged(points[i+1],i+1,time);
+      const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,sgn=i%2?1:-1;
+      const nx=-dy/len*sgn,ny=dx/len*sgn,reach=(9+5*Math.sin(i*1.7+time*3))*unit;
+      ctx.save();ctx.globalAlpha=(1-age/.5)*.62*faded;
+      ctx.strokeStyle='#68bdff';ctx.shadowColor='#146dff';ctx.shadowBlur=7*unit;ctx.lineWidth=1.3*unit;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(a.x+nx*reach*.55+dx*.6,a.y+ny*reach*.55+dy*.6);
+      ctx.lineTo(a.x+nx*reach+dx*.20,a.y+ny*reach+dy*.20);ctx.stroke();ctx.restore();
+    }
+  }
+  function tick(now){
+    if(!playing)return;
+    if(!active()){stop();return}
+    if(!start)start=now;
+    const elapsed=now-start;
+    if(elapsed>=DURATION){draw(DURATION);playing=false;frame=0;clear();schedule(WAIT);return}
+    if(!lastPaint||now-lastPaint>=28){draw(elapsed);lastPaint=now}
+    frame=requestAnimationFrame(tick);
+  }
+  function begin(){if(!active()||!measure())return;resetHeat();playing=true;start=0;lastPaint=0;frame=requestAnimationFrame(tick)}
+  function check(){if(active())schedule(FIRST_WAIT);else stop()}
+  function resize(){if(playing)measure();check()}
+  window.addEventListener('scroll',check,{passive:true});
+  window.addEventListener('resize',resize,{passive:true});
+  document.addEventListener('visibilitychange',check);
+  reduced.addEventListener('change',check);
+  new MutationObserver(check).observe(toggle,{attributes:true,attributeFilter:['aria-expanded']});
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(mark);
   if(document.fonts)document.fonts.ready.then(resize);
   check();
 })();
